@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=Main,SendPinUnblockAPDUSequence,3607,0,Visual Designer,Main.bal,-100,6,Scan,FixVariantSpecificLayouts,940,0,Scan,LoadActivityLayout,902,1,Visual Designer,Scan.bal,-100,6,DirectUnblock,btnProceedToUnblock_Click,2021,0,MyConstants,Class_Globals,101,6,DirectUnblock,LoadActivityLayout,971,1,Visual Designer,DirectUnblock.bal,-100,6,Main,LoadActivityLayout,1450,1
+NavigationStack=Main,SendPinUnblockAPDUSequence,3607,0,Visual Designer,Main.bal,-100,6,Scan,FixVariantSpecificLayouts,940,0,Scan,LoadActivityLayout,902,1,Visual Designer,Scan.bal,-100,6,DirectUnblock,btnProceedToUnblock_Click,2021,0,MyConstants,Class_Globals,101,6,DirectUnblock,LoadActivityLayout,971,1,Visual Designer,DirectUnblock.bal,-100,6,Main,LoadActivityLayout,1414,1
 SelectedBuild=0
 VisibleModules=1,16,11,12,13
