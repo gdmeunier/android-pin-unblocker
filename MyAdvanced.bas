@@ -181,12 +181,6 @@ public int jGetDisplayOrientation(Context ctx)
 	//  - ORIENTATION_LANDSCAPE = 2 (0x00000002)
 	//  - ORIENTATION_SQUARE    = 3 (0x00000003) /!\ deprecated since API level 16
 	//
-	// WindowManager - API level 1+:
-	//  - Surface.ROTATION_0   = 0 (portrait)
-	//  - Surface.ROTATION_90  = 1 (landscape)
-	//  - Surface.ROTATION_180 = 2 (reverse portrait)
-	//  - Surface.ROTATION_270 = 3 (reverse landscape)
-	//
 	
 	// Default value is unknown
 	// Better initially set a safe bet by saying that we don't know
@@ -200,7 +194,7 @@ public int jGetDisplayOrientation(Context ctx)
 	
 	try
 	{
-		if ( Build.VERSION.SDK_INT  >= 31) // Android 11+
+		if ( Build.VERSION.SDK_INT  >= 31 ) // Android 11 & newer
 		{
 			//
 			// Don't cache this information
@@ -225,51 +219,7 @@ public int jGetDisplayOrientation(Context ctx)
 					break;
 			}
 		}
-		else if ( Build.VERSION.SDK_INT >= 17 ) // Android 4.2+
-		{
-			WindowManager wm;
-			
-			if ( cachedSystemWindowService != null )
-			{
-				wm = cachedSystemWindowService;
-			}
-			else
-			{
-				wm = (WindowManager)ctx.getSystemService(Context.WINDOW_SERVICE);
-				cachedSystemWindowService = wm;
-			}
-			//
-			// Don't cache this information
-			//
-			Display  display = wm.getDefaultDisplay();
-			int  orientation = display.getOrientation();
-			
-			switch ( orientation )
-			{
-				case Surface.ROTATION_0:
-					displayOrientation = Configuration.ORIENTATION_PORTRAIT;
-					break;
-					
-				case Surface.ROTATION_90:
-					displayOrientation = Configuration.ORIENTATION_LANDSCAPE;
-					break;
-					
-				case Surface.ROTATION_180: // Reverse-portrait
-					displayOrientation = Configuration.ORIENTATION_PORTRAIT;
-					break;
-					
-				case Surface.ROTATION_270: // Reverse-landscape
-					displayOrientation = Configuration.ORIENTATION_LANDSCAPE;
-					break;
-					
-				default:
-					//
-					// Ignore any other orientation values
-					//
-					break;
-			}
-		}
-		else // Android 4.1-
+		else // Android 10 & older
 		{
 			Resources sysRes;
 			
