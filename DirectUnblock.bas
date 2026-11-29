@@ -1129,37 +1129,6 @@ Private Sub InitializeActivityLayout
 		
 	End If
 	
-	'Must be done in InitializeActivityLayout,
-	'because that's when joActivity is available
-	'
-	'Added tablet device detection to make it easier to
-	'use the application on such large screens,
-	'that typically use landscape mode by default
-	'
-	'On such tablet devices, I shrink the left & right
-	'margins of the Activity ScrollView's Panel by 20%,
-	'so that it only extends up to 60% of the screen width
-	'
-	'I also horizontally center the Activity ScrollView's Panel
-	'
-	'Note:
-	' - This is only for devices with a display scale of atleast 1.0
-	'
-	'----- Not enabled yet because I don't have a real tablet to test this code yet -----
-	'Dim DisplayScale As Float
-	'DisplayScale = joActivity.RunMethod("jGetDisplayScale", Null)
-	'
-	'Dim IsTabletDevice, IsLandscapeOrientation As Boolean
-	'IsTabletDevice         = joActivity.RunMethod("jIsTabletDevice", Null)
-	'IsLandscapeOrientation = (Constants.ORIENTATION_LANDSCAPE == joActivity.RunMethod("jGetDisplayOrientation", Null))
-	'
-	'If DisplayScale >= 1.0 And IsTabletDevice And IsLandscapeOrientation Then
-	'	'---------------------Left, Top,  Width, Height
-	'	scvActivity.SetLayout(20%x, 0dip, 60%x,  100%y)
-	'
-	'End If
-	'^^^^^ Not enabled yet because I don't have a real tablet to test this code yet ^^^^^
-	
 	LogColor($"[${ActivityName}-${LogContextId}] InitializeActivityLayout: Sub return"$, Colors.Blue)
 End Sub
 
@@ -3020,6 +2989,9 @@ Private Sub edtNewPIN_FocusChanged(HasFocus As Boolean)
 		LogColor($"[${ActivityName}-${LogContextId}] edtNewPIN_FocusChanged: Set ViewState last focused element to "edtNewPIN""$, Colors.Blue)
 		ViewState_LastFocusedElement = "edtNewPIN"
 		
+		LogColor($"[${ActivityName}-${LogContextId}] edtNewPIN_FocusChanged: Correct the scroll position to be better than Android's default scrolling to focused elements"$, Colors.Blue)
+		scvActivity.ScrollPosition = rdoRole6.Top + rdoRole6.Height
+		
 	Else
 		LogColor($"[${ActivityName}-${LogContextId}] edtNewPIN_FocusChanged: HasFocus is False"$, Colors.Blue)
 		
@@ -3039,9 +3011,6 @@ Private Sub edtNewPIN_FocusChanged(HasFocus As Boolean)
 		ViewState_LastFocusedElement = "undetermined"
 		
 	End If
-	
-	LogColor($"[${ActivityName}-${LogContextId}] edtNewPIN_FocusChanged: Correct the scroll position to be better than Android's default scrolling to focused elements"$, Colors.Blue)
-	scvActivity.ScrollPosition = rdoRole6.Top + rdoRole6.Height
 	
 	LogColor($"[${ActivityName}-${LogContextId}] edtNewPIN_FocusChanged: Sub return"$, Colors.Blue)
 End Sub
