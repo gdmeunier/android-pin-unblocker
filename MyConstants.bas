@@ -52,15 +52,19 @@ Sub Class_Globals
 	'
 	Public Const INTENT_NO_SPECIFIC_TARGET As String = ""
 	
-	Public Const BITMAP_RESIZE_KEEP_ASPECT_RATIO      As Boolean = True
-	Public Const BITMAP_RESIZE_DONT_KEEP_ASPECT_RATIO As Boolean = False
+	'Obsolete:
+	' - These were used by the MyDialogs class to
+	'   resize the formerly unified application icon
+	'
+	'Public Const BITMAP_RESIZE_KEEP_ASPECT_RATIO      As Boolean = True
+	'Public Const BITMAP_RESIZE_DONT_KEEP_ASPECT_RATIO As Boolean = False
 	
 	Public Const MSGBOX_HIDE_POSITIVE As String = ""
 	Public Const MSGBOX_HIDE_CANCEL   As String = ""
 	Public Const MSGBOX_HIDE_NEGATIVE As String = ""
 	
 	Public Const MSGBOX_CANCELLABLE     As Boolean = True
-	Public Const MSGBOX_NON_CANCELLABLE As Boolean = False
+	'Public Const MSGBOX_NON_CANCELLABLE As Boolean = False 'Currently unused
 	
 	Public Const TOAST_DURATION_SHORT As Boolean = False
 	Public Const TOAST_DURATION_LONG  As Boolean = True
@@ -83,10 +87,10 @@ Sub Class_Globals
 	Public Const EDITTEXT_NO_SPECIFIC_ONE As Boolean  = False
 	
 	'Same constants as Android built-in ones
-	Public Const ORIENTATION_UNDEFINED As Int = 0x0
-	Public Const ORIENTATION_PORTRAIT  As Int = 0x1
+	'Public Const ORIENTATION_UNDEFINED As Int = 0x0 'Currently unused
+	'Public Const ORIENTATION_PORTRAIT  As Int = 0x1 'Currently unused
 	Public Const ORIENTATION_LANDSCAPE As Int = 0x2
-	Public Const ORIENTATION_SQUARE    As Int = 0x3 'Deprecated since API level 16
+	'Public Const ORIENTATION_SQUARE    As Int = 0x3 'Deprecated since API level 16 (Currently unused)
 	
 	'For improving various application dialogs
 	Public Const ZERO_WIDTH_SPACE As String = Chr(0x200B) 'Unicode char
@@ -95,8 +99,8 @@ Sub Class_Globals
 	' - Setting StartActivity result code for other apps
 	'
 	Public Const ACTIVITY_RESULT_OK         As Int = -0x1 'Standard activity result: operation succeeded (0xFFFFFFFF)
-	Public Const ACTIVITY_RESULT_CANCELED   As Int =  0x0 'Standard activity result: operation canceled
-	Public Const ACTIVITY_RESULT_FIRST_USER As Int =  0x1 'Start of user-defined activity results
+	'Public Const ACTIVITY_RESULT_CANCELED   As Int =  0x0 'Standard activity result: operation canceled (Currently unused)
+	'Public Const ACTIVITY_RESULT_FIRST_USER As Int =  0x1 'Start of user-defined activity results (Currently unused)
 	
 	'
 	'The constants below are critical for Smartcard operations

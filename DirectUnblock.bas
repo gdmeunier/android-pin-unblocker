@@ -988,6 +988,36 @@ Private Sub LoadActivityLayout
 		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Calling FixVariantSpecificLayouts with the Activity margins & bottom-most element btnProceedToUnblock"$, Colors.Blue)
 		FixVariantSpecificLayouts(ActivityMargins, btnProceedToUnblock)
 		
+	Else If LoadedLayout.Width == 800 And LoadedLayout.Height == 1280 And LoadedLayout.Scale == 1 Then
+		'800x1280, scale = 1 (160dpi)
+		
+		LeftMargin   = 96dip * LoadedLayout.Scale
+		TopMargin    = 16dip * LoadedLayout.Scale
+		RightMargin  = 96dip * LoadedLayout.Scale
+		BottomMargin = 32dip * LoadedLayout.Scale
+		
+		'[0] Left, [1] Top, [2] Right, [3] Bottom
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Setting Activity margins to left(${(LeftMargin / 1dip).As(Int)}dip), top(${(TopMargin / 1dip).As(Int)}dip), right(${(RightMargin / 1dip).As(Int)}dip) & bottom(${(BottomMargin / 1dip).As(Int)}dip)"$, Colors.Blue)
+		ActivityMargins = Array As Int(LeftMargin, TopMargin, RightMargin, BottomMargin)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Calling FixVariantSpecificLayouts with the Activity margins & bottom-most element btnProceedToUnblock"$, Colors.Blue)
+		FixVariantSpecificLayouts(ActivityMargins, btnProceedToUnblock)
+		
+	Else If LoadedLayout.Width == 1280 And LoadedLayout.Height == 800 And LoadedLayout.Scale == 1 Then
+		'1280x800, scale = 1 (160dpi)
+		
+		LeftMargin   = 192dip * LoadedLayout.Scale
+		TopMargin    = 16dip  * LoadedLayout.Scale
+		RightMargin  = 192dip * LoadedLayout.Scale
+		BottomMargin = 32dip  * LoadedLayout.Scale
+		
+		'[0] Left, [1] Top, [2] Right, [3] Bottom
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Setting Activity margins to left(${(LeftMargin / 1dip).As(Int)}dip), top(${(TopMargin / 1dip).As(Int)}dip), right(${(RightMargin / 1dip).As(Int)}dip) & bottom(${(BottomMargin / 1dip).As(Int)}dip)"$, Colors.Blue)
+		ActivityMargins = Array As Int(LeftMargin, TopMargin, RightMargin, BottomMargin)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Calling FixVariantSpecificLayouts with the Activity margins & bottom-most element btnProceedToUnblock"$, Colors.Blue)
+		FixVariantSpecificLayouts(ActivityMargins, btnProceedToUnblock)
+		
 	End If
 	
 	'Add the ScrollView itself to the Activity View (must be done explicitly)

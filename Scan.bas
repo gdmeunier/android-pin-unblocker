@@ -863,6 +863,59 @@ Private Sub LoadActivityLayout
 		'The buttons don't need to be adjusted in landscape layout variants
 		'
 		
+	Else If LoadedLayout.Width == 800 And LoadedLayout.Height == 1280 And LoadedLayout.Scale == 1 Then
+		'800x1280, scale = 1 (160dpi)
+		
+		LeftMargin   = 96dip * LoadedLayout.Scale
+		TopMargin    = 16dip * LoadedLayout.Scale
+		RightMargin  = 96dip * LoadedLayout.Scale
+		BottomMargin = 32dip * LoadedLayout.Scale
+		
+		'[0] Left, [1] Top, [2] Right, [3] Bottom
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Setting Activity margins to left(${(LeftMargin / 1dip).As(Int)}dip), top(${(TopMargin / 1dip).As(Int)}dip), right(${(RightMargin / 1dip).As(Int)}dip) & bottom(${(BottomMargin / 1dip).As(Int)}dip)"$, Colors.Blue)
+		ActivityMargins = Array As Int(LeftMargin, TopMargin, RightMargin, BottomMargin)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Calling FixVariantSpecificLayouts with the Activity margins & bottom-most element btnToggleFlash"$, Colors.Blue)
+		FixVariantSpecificLayouts(ActivityMargins, btnToggleFlash)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Fixing the Camera preview to be neatly square..."$, Colors.Blue)
+		Dim ProperCameraPreviewHeight As Int
+		ProperCameraPreviewHeight = (btnToggleFlash.Top - lblScanChallenge.Top - lblScanChallenge.Height - (16dip * LoadedLayout.Scale)) * LoadedLayout.Scale
+		
+		lblQRCodeReaderBg.Height   = ProperCameraPreviewHeight
+		qrvQRCodeReaderView.Height = ProperCameraPreviewHeight
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Now adjusting this Activity layout's btnToggleFlash, btnSwitchCamera & btnBack UI elements for the square Camera preview accordingly..."$, Colors.Blue)
+		For Each MyButton As View In Array As View(btnToggleFlash, btnSwitchCamera, btnBack)
+			MyButton.Top = qrvQRCodeReaderView.Top + qrvQRCodeReaderView.Height + (16dip * LoadedLayout.Scale)
+		Next
+		
+	Else If LoadedLayout.Width == 1280 And LoadedLayout.Height == 800 And LoadedLayout.Scale == 1 Then
+		'1280x800, scale = 1 (160dpi)
+		
+		LeftMargin   = 192dip * LoadedLayout.Scale
+		TopMargin    = 16dip  * LoadedLayout.Scale
+		RightMargin  = 192dip * LoadedLayout.Scale
+		BottomMargin = 16dip  * LoadedLayout.Scale '16dip for this specific Scan Activity (not 32dip) [landscape mode]
+		
+		'[0] Left, [1] Top, [2] Right, [3] Bottom
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Setting Activity margins to left(${(LeftMargin / 1dip).As(Int)}dip), top(${(TopMargin / 1dip).As(Int)}dip), right(${(RightMargin / 1dip).As(Int)}dip) & bottom(${(BottomMargin / 1dip).As(Int)}dip)"$, Colors.Blue)
+		ActivityMargins = Array As Int(LeftMargin, TopMargin, RightMargin, BottomMargin)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Calling FixVariantSpecificLayouts with the Activity margins & bottom-most element lblQRCodeReaderBg"$, Colors.Blue)
+		FixVariantSpecificLayouts(ActivityMargins, lblQRCodeReaderBg)
+		
+		LogColor($"[${ActivityName}-${LogContextId}] LoadActivityLayout: Fixing the Camera preview to be neatly square..."$, Colors.Blue)
+		Dim ProperCameraPreviewLeft As Int
+		ProperCameraPreviewLeft = ((btnToggleFlash.Left - (16dip * LoadedLayout.Scale) - LeftMargin - qrvQRCodeReaderView.Height) / 2 ) + LeftMargin
+		
+		qrvQRCodeReaderView.Left  = ProperCameraPreviewLeft
+		qrvQRCodeReaderView.Width = qrvQRCodeReaderView.Height
+		
+		'
+		'The buttons don't need to be adjusted in landscape layout variants
+		'
+		
 	End If
 	
 	'Add the ScrollView itself to the Activity View (must be done explicitly)
