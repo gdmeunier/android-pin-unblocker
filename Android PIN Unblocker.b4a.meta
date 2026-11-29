@@ -1,4 +1,4 @@
-﻿ModuleBookmarks0=3450,1213,3644,2963,854,980,1849,2331,1706
+﻿ModuleBookmarks0=3460,1223,3654,2973,864,990,1859,2341,1716
 ModuleBookmarks1=1996,739,2212,432,532,2784,1303,1163
 ModuleBookmarks10=
 ModuleBookmarks11=
@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=Scan,InitializeActivityLayout,925,0,Main,SaveViewState,2882,0,Main,ForceRestoreCorrectLastFocusedElementState,2325,0,Main,edtChallenge_FocusChanged,3838,0,Main,edtAdminKey_FocusChanged,3963,0,Main,edtResponse_FocusChanged,4904,0,DirectUnblock,RestoreViewState,1527,0,Scan,RestoreViewState,1131,0,DirectUnblock,edtNewPIN_FocusChanged,3008,0,Main,InitializeActivityLayout,1633,0
+NavigationStack=Scan,InitializeActivityLayout,925,0,Main,SaveViewState,2882,0,Main,ForceRestoreCorrectLastFocusedElementState,2325,0,Main,edtChallenge_FocusChanged,3838,0,Main,edtAdminKey_FocusChanged,3963,0,Main,edtResponse_FocusChanged,4904,0,DirectUnblock,RestoreViewState,1527,0,Scan,RestoreViewState,1131,0,DirectUnblock,edtNewPIN_FocusChanged,3008,0,Main,InitializeActivityLayout,1632,0
 SelectedBuild=0
 VisibleModules=1,16,11,12,13
