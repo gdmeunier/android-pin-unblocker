@@ -1,6 +1,6 @@
 
 <p align="center">
-	<img src="./Icons/mipmap/ic_launcher.png" width="128" height="128"/>
+	<img src="./Icons/mipmap-xxhdpi/ic_launcher.png" width="144" height="144"/>
 </p>
 
 # Android PIN Unblocker
@@ -215,7 +215,8 @@ Asset name | Author | License | Commercial use
 [Threading Library](https://www.b4x.com/android/forum/threads/threading-library.6775/) | Andrew Graham | [Apache 2.0](https://www.b4x.com/android/forum/help/terms/) | Allowed
 [~~Devices secure card Icon~~](https://www.iconarchive.com/show/oxygen-icons-by-oxygen-icons.org/Devices-secure-card-icon.html) | Oxygen Team | [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html) | Allowed
 [Info 24 Icon](https://www.iconarchive.com/show/octicons-icons-by-github/info-24-icon.html) | GitHub | [MIT License](https://github.com/primer/octicons/blob/main/LICENSE) | Allowed
-[Credit card Icon](https://www.iconarchive.com/show/shop-icons-by-newidols.ru/credit-card-icon.html) | Newidols | [Attribution](https://www.iconarchive.com/icons/newidols.ru/shop/License.txt) | Allowed
+[~~Credit card Icon~~](https://www.iconarchive.com/show/shop-icons-by-newidols.ru/credit-card-icon.html) | Newidols | [Attribution](https://www.iconarchive.com/icons/newidols.ru/shop/License.txt) | Allowed
+[EMV Chip Golden Icons Set](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
 [Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
 [MyApkTool Pro](https://github.com/alisakkaf/MyApkTool-Pro) | Ali Sakkaf | [MIT License](https://github.com/alisakkaf/MyApkTool-Pro/blob/main/LICENSE) | Allowed
 [dex2jar](https://github.com/pxb1988/dex2jar) | pxb1988 | [Apache 2.0](https://github.com/pxb1988/dex2jar/blob/2.x/LICENSE.txt) | Allowed
