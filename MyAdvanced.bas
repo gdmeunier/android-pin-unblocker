@@ -421,6 +421,8 @@ import android.os.Build;
 import android.widget.Toast;
 public void jSecureActivityOnCreate(Activity ctx, final boolean firstTimeLaunch)
 {
+	/* ***** Start of jSecureActivityOnCreate ***** */
+	
 	/* Try disabling Recent Apps thumbnails on API level 33+ (Android 13+)
 	 * 
 	 * Older versions from a certain point in time must use FLAG_SECURE
@@ -429,133 +431,25 @@ public void jSecureActivityOnCreate(Activity ctx, final boolean firstTimeLaunch)
 	 * Legacy versions already allow us to censor the Recent Apps thumbnail with
 	 * the onCreateThumbnail Activity event (Android 4.0.2- / API level 14-)
 	 */
-	boolean thumbnailDisabledSuccessfully = false;
-	
 	if ( Build.VERSION.SDK_INT >= 33 )
 	{
-		if ( jDisableRecentAppsThumbnails(ctx) )
-		{
-			// Recent Apps thumbnail disabled (no problem here)
-			thumbnailDisabledSuccessfully = true;
-		}
-#End If
-'Specific part only for NO_FLAG_SECURE builds
-#If NO_FLAG_SECURE
-#If Java
-		else  /* Only for special-purpose builds (without FLAG_SECURE) */
-		{
-			/* If the user is running the FLAG_SECURE build then it's not really
-			 * a problem because the FLAG_SECURE will prevent the thumbnail from
-			 * being created by Android anyway
-			 *
-			 * FLAG_SECURE is added later on in this function if disabling the
-			 * Recent Apps thumbnail failed
-			 * 
-			 * HOWEVER if the user runs the NO_FLAG_SECURE special-purpose build then
-			 * it's a problem:
-			 *  - Admin keys might leak in Recent Apps thumbnails,
-			 *    because no FLAG_SECURE fallback will be used in such builds
-			 */
-			
-			/* Check if the user was running the special-purpose NO_FLAG_SECURE build,
-			 * and warn about the risks involved with using it if that's the case
-			 *
-			 * Note 1: Warn only on first Activity launch
-			 *
-			 * Note 2: The check for whether a NO_FLAG_SECURE build uses
-			 *         conditional compilation directives:
-			 *          - It uses the "#If NO_FLAG_SECURE" directive
-			 */
-			if ( firstTimeLaunch )
-			{
-				/* The user runs the NO_FLAG_SECURE build of this application
-				 * Don't try adding FLAG_SECURE as a fallback
-				 *
-				 * HOWEVER the user deserves to be warned about this issue to avoid
-				 * any potential trouble with forensic leaks on their device
-				 *
-				 * Note 1: If the toast cannot be shown, then the user cannot be warned,
-				 *         so we just exit the caller Activity instead for safety reasons
-				 *
-				 * Note 2: the 500 number corresponds to a 500ms tick rate,
-				 *         which neatly aligns with available toast display durations:
-				 *          - 2000ms (short one) and 3500ms (long one)
-				 */
-				if ( !jToastMessageShow(ctx, "Failed to disable Recent Apps thumbnail:\r\nAdmin keys might leak in thumbnails", TOAST_SHORT_DURATION_LENGTH) )
-				{
-					ctx.finish();
-				}
-			}
-		}
-#End If
-#End If
-#If Java
-	}
-	
-	/* Legacy versions of Android allow us to properly censor the Recent Apps thumbnails
-	 * without using the FLAG_SECURE functionality:
-	 *  - On these legacy Android versions we consider that the
-	 *    Recent Apps thumbnails have been successfully censored,
-	 *    because it's done in the Activity's onCreateThumbnail event whenever
-	 *    Android wishes to create one (it will return a censored one instead)
-	 * 
-	 * - These legacy Android versions are Android 4.0.2 & older
-	 *   (API levels 14 & lower)
-	 */
-	if ( Build.VERSION.SDK_INT <= 14 )
-	{
-		thumbnailDisabledSuccessfully = true;
+		jDisableRecentAppsThumbnails(ctx);
 	}
 #End If
-'Specific part only for the default builds (with FLAG_SECURE)
 #If Not(NO_FLAG_SECURE)
 #If Java
-	/* Important reminder:
-	 * We don't actually want to always add FLAG_SECURE even when it's the
-	 * FLAG_SECURE build that the user is running:
-	 *  - The goal is NOT to block screenshots of this application,
-	 *    it's just for many devices it's the only way to disable the
-	 *    Recent Apps thumbnails
-	 *
-	 * That's what the FLAG_SECURE functionality is being used for,
-	 * but if we were able to disable the Recent Apps thumbnails without it,
-	 * then alright; no need to add the FLAG_SECURE attribute to the Activity
-	 *
-	 * If the user doesn't want the FLAG_SECURE build and decides to use the
-	 * NO_FLAG_SECURE special-purpose one, then they have been warned already and
-	 * they are on their own, they better have good OpSec then
-	 */
-	if ( !thumbnailDisabledSuccessfully ) /* Only for default builds (with FLAG_SECURE) */
+	/* Only for default builds (with FLAG_SECURE) */
+	if ( !jSetActivityFlagSecure(ctx) )
 	{
-		/* Returns true if the device is too old and the FLAG_SECURE functionality
-		 * did not exit for their Android version yet (Android < 3.0)
-		 *
-		 * Such very old Android versions never had a Recent Apps panel with
-		 * Activity thumbnails anyway, they only had a list with application icons
-		 *
-		 * So we don't need to particularly warn about it to such legacy device users:
-		 *  - We don't warn them about it because jEnableActivityFlagSecure just
-		 *    returns true on their behalf as if the addition of FLAG_SECURE succeeded
-		 */
-		if ( !jSetActivityFlagSecure(ctx) )
+		if ( !jToastMessageShow(ctx, "Failed to set FLAG_SECURE on window:\r\nAdmin keys might leak in Recent Apps thumbnails", TOAST_SHORT_DURATION_LENGTH) )
 		{
-			/* Always warn every time on every Activity launch IF the user runs the
-			 * default build (with FLAG_SECURE) and the Activity's Recent Apps thumbnail
-			 * could not be disabled or censored
-			 *
-			 * The check for whether the user runs the NO_FLAG_SECURE build is done
-			 * using conditional compilation directives:
-			 *  - By using "#If Not(NO_FLAG_SECURE)" to wrap this part of the code
-			 */
-			if ( !jToastMessageShow(ctx, "Failed to set FLAG_SECURE on window:\r\nAdmin keys might leak in Recent Apps thumbnails", TOAST_SHORT_DURATION_LENGTH) )
-			{
-				ctx.finish();
-			}
+			ctx.finish();
 		}
 	}
 #End If
 #End If
 #If Java
+	/* ***** End of jSecureActivityOnCreate ***** */
 }
 #End If
 
@@ -566,22 +460,14 @@ public void jSecureActivityOnCreate(Activity ctx, final boolean firstTimeLaunch)
 import android.content.Context;
 import android.app.Activity;
 import android.os.Build;
-public boolean jDisableRecentAppsThumbnails(Activity ctx)
+public void jDisableRecentAppsThumbnails(Activity ctx)
 {
-	if ( ctx == null )
-	{
-		return false;
-	}
-	
 	// Check if device is Android 13 or newer (API level 33+)
 	// Because we use APIs that require atleast this version
 	//
-	if ( Build.VERSION.SDK_INT < 33 )
+	if ( ctx == null || Build.VERSION.SDK_INT < 33 )
 	{
-		/* Report that disabling Recent Apps thumbnails is not possible in
-		 * older Android versions (older than Android 13)
-		 */
-		return false;
+		return;
 	}
 	
 	try
@@ -590,10 +476,8 @@ public boolean jDisableRecentAppsThumbnails(Activity ctx)
 	}
 	catch (Exception e)
 	{
-		return false;
+		/* Nothing to do here */
 	}
-	
-	return true;
 }
 
 import android.content.Context;
