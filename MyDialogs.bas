@@ -25,69 +25,79 @@ Public Sub Initialize
 	
 End Sub
 
-Private Sub GetSquareIconSizeForDisplayScale As Int
-	'
-	'Get better-adapted icons according to device's display scale
-	'
-	Dim DisplayScale   As Float = GetDeviceLayoutValues.Scale
-	Dim SquareIconSize As Int   = Application.Icon.Height
-	
-	If DisplayScale < 1.0 Then
-		'If the display scale is 0.75 (120dpi / ldpi) etc
-		SquareIconSize = 36 'Or 32
-		
-	Else If DisplayScale < 1.5 Then
-		'If the display scale is 1.0 (160dpi / mdpi) etc
-		SquareIconSize = 48
-		
-	Else If DisplayScale < 2.0 Then
-		'If the display scale is 1.5 (240dpi / hdpi) etc
-		SquareIconSize = 72 'or 64
-		
-	Else If DisplayScale < 3.0 Then
-		'If the display scale is 2.0 (320dpi / xhdpi) etc
-		SquareIconSize = 96
-		
-	Else If DisplayScale < 4.0 Then
-		'If the display scale is 3.0 (480dpi / xxhdpi) etc
-		SquareIconSize = 144
-		
-	Else If DisplayScale < 5.0 Then
-		'If the display scale is 4.0 (640dpi / xxxhdpi) etc
-		SquareIconSize = 192
-		
-	End If
-	
-	'If device scale is 5.0 or higher?
-	'
-	'Who knows, perhaps mobile devices in 2030 will have insane
-	'display scales like that, but then you probably want to atleast
-	'have the actual icon size as the recommended square icon for your display
-	'
-	'Let's hope that theapplication's current 256px size is enough
-	'for your future 8K mobile phone displays I guess
-	Return SquareIconSize
-	
-End Sub
+'|------------------------------------------|
+'| Obsolete now that application icons have |
+'| a proper dedicated picture for each dpi  |
+'|------------------------------------------|
+'
+'Private Sub GetSquareIconSizeForDisplayScale As Int
+'	'
+'	'Get better-adapted icons according to device's display scale
+'	'
+'	Dim DisplayScale   As Float = GetDeviceLayoutValues.Scale
+'	Dim SquareIconSize As Int   = Application.Icon.Height
+'	
+'	If DisplayScale < 1.0 Then
+'		'If the display scale is 0.75 (120dpi / ldpi) etc
+'		SquareIconSize = 36 'Or 32
+'		
+'	Else If DisplayScale < 1.5 Then
+'		'If the display scale is 1.0 (160dpi / mdpi) etc
+'		SquareIconSize = 48
+'		
+'	Else If DisplayScale < 2.0 Then
+'		'If the display scale is 1.5 (240dpi / hdpi) etc
+'		SquareIconSize = 72 'or 64
+'		
+'	Else If DisplayScale < 3.0 Then
+'		'If the display scale is 2.0 (320dpi / xhdpi) etc
+'		SquareIconSize = 96
+'		
+'	Else If DisplayScale < 4.0 Then
+'		'If the display scale is 3.0 (480dpi / xxhdpi) etc
+'		SquareIconSize = 144
+'		
+'	Else If DisplayScale < 5.0 Then
+'		'If the display scale is 4.0 (640dpi / xxxhdpi) etc
+'		SquareIconSize = 192
+'		
+'	End If
+'	
+'	'If device scale is 5.0 or higher?
+'	'
+'	'Who knows, perhaps mobile devices in 2030 will have insane
+'	'display scales like that, but then you probably want to atleast
+'	'have the actual icon size as the recommended square icon for your display
+'	'
+'	'Let's hope that theapplication's current 256px size is enough
+'	'for your future 8K mobile phone displays I guess
+'	Return SquareIconSize
+'	
+'End Sub
 
 '
 'Generic helpers to help create application dialogs more easily
 '
 
-Public Sub GetIdeallySizedDialogIcon(SourceIcon As Bitmap) As Bitmap
-	
-	Dim Icon As Bitmap = SourceIcon
-	
-	'Get better-adapted About icons according to screen DPI & scale
-	Dim SquareIconSize As Int = GetSquareIconSizeForDisplayScale
-	
-	If Icon.Height <> SquareIconSize Then
-		Icon = Icon.Resize(SquareIconSize, SquareIconSize, Constants.BITMAP_RESIZE_KEEP_ASPECT_RATIO)
-	End If
-	
-	Return Icon
-	
-End Sub
+'|------------------------------------------|
+'| Obsolete now that application icons have |
+'| a proper dedicated picture for each dpi  |
+'|------------------------------------------|
+'
+'Public Sub GetIdeallySizedDialogIcon(SourceIcon As Bitmap) As Bitmap
+'	
+'	Dim Icon As Bitmap = SourceIcon
+'	
+'	'Get better-adapted About icons according to screen DPI & scale
+'	Dim SquareIconSize As Int = GetSquareIconSizeForDisplayScale
+'	
+'	If Icon.Height <> SquareIconSize Then
+'		Icon = Icon.Resize(SquareIconSize, SquareIconSize, Constants.BITMAP_RESIZE_KEEP_ASPECT_RATIO)
+'	End If
+'	
+'	Return Icon
+'	
+'End Sub
 
 Public Sub GetBaseDialogTextHeader(Title As String, Subtitle As String) As CSBuilder
 	'
@@ -120,6 +130,11 @@ Public Sub GetBaseDialogTextHeader(Title As String, Subtitle As String) As CSBui
 	
 End Sub
 
+'This function is only ever used when
+'the application is running in the
+'insecure NO_FLAG_SECURE configuration
+'or when the build APK got obfuscated
+#If NO_FLAG_SECURE Or OBFUSCATED
 Public Sub AddTextBadgeToDialogText(CharSequenceBuilder As CSBuilder, LabelText As String, LabelColor As Int, BackgroundColor As Int, LoadedLayoutScale As Float)
 	
 	CharSequenceBuilder.BackgroundColor(BackgroundColor)
@@ -141,5 +156,4 @@ Public Sub AddTextBadgeToDialogText(CharSequenceBuilder As CSBuilder, LabelText 
 	CharSequenceBuilder.Pop 
 	
 End Sub
-
-
+#End If

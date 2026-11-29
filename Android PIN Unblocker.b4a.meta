@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=Scan,InitializeActivityLayout,925,0,Main,SaveViewState,2882,0,Main,ForceRestoreCorrectLastFocusedElementState,2325,0,Main,edtChallenge_FocusChanged,3838,0,Main,edtAdminKey_FocusChanged,3963,0,Main,edtResponse_FocusChanged,4904,0,DirectUnblock,RestoreViewState,1527,0,Scan,RestoreViewState,1131,0,DirectUnblock,edtNewPIN_FocusChanged,3008,0,Main,InitializeActivityLayout,1632,0
+NavigationStack=Visual Designer,Main.bal,-100,1,Visual Designer,Scan.bal,-100,1,Main,mnuDirectUnblock_Click,3002,0,DirectUnblock,btnProceedToUnblock_Click,2021,0,MySmartcardReader,Class_Globals,13,0,MySmartcardReader,Initialize,25,0,MyDialogs,GetBaseDialogTextHeader,152,0,Main,mnuAbout_Click,3708,0,MyDialogs,Initialize,72,0,Main,SendPinUnblockAPDUSequence,3607,0
 SelectedBuild=0
 VisibleModules=1,16,11,12,13

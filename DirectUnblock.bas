@@ -2024,7 +2024,7 @@ Private Sub btnProceedToUnblock_Click
 	Dim DirectUnblockInfoText As CSBuilder = GetDirectUnblockDialogHeader(DeviceHasUsbOtg)
 	DirectUnblockInfoText.Append(CRLF & CRLF)
 	
-	Dim DirectUnblockIcon As Bitmap = Dialogs.GetIdeallySizedDialogIcon(Application.Icon)
+	Dim DirectUnblockIcon As Bitmap = Application.Icon
 	
 	If Not(DeviceHasUsbOtg) Then
 		LogColor($"[${ActivityName}-${LogContextId}] btnProceedToUnblock_Click: Device has no USB-OTG function, displaying an error dialog..."$, Colors.Magenta)

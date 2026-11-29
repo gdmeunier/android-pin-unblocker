@@ -3042,7 +3042,7 @@ Private Sub mnuDirectUnblock_Click
 	'on Activity pause & Activity destroy
 	
 	LogColor($"[${ActivityName}-${LogContextId}] mnuDirectUnblock_Click: Prepare introductory Activity dialogs about this function..."$, Colors.Blue)
-	Dim DirectUnblockIcon As Bitmap = Dialogs.GetIdeallySizedDialogIcon(Application.Icon)
+	Dim DirectUnblockIcon As Bitmap = Application.Icon
 	
 	Dim DirectUnblockInfoText As CSBuilder = GetDirectUnblockDialogHeader(DeviceHasUsbOtg)
 	DirectUnblockInfoText.Append(CRLF & CRLF)
@@ -3807,7 +3807,7 @@ Private Sub mnuAbout_Click
 	
 	'Positive button is 'Homepage'
 	'Cancel   button is 'Dismiss'
-	Msgbox2Async(AboutInfoText, "About", Constants.APPLICATION_HOMEPAGE_NAME, "Dismiss", Constants.MSGBOX_HIDE_NEGATIVE, Dialogs.GetIdeallySizedDialogIcon(Application.Icon), Constants.MSGBOX_CANCELLABLE)
+	Msgbox2Async(AboutInfoText, "About", Constants.APPLICATION_HOMEPAGE_NAME, "Dismiss", Constants.MSGBOX_HIDE_NEGATIVE, Application.Icon, Constants.MSGBOX_CANCELLABLE)
 	
 	'The ViewState visibility status of
 	'the About window is to be saved here
