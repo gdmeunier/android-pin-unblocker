@@ -991,9 +991,9 @@ Private Sub LoadActivityLayout
 	Else If LoadedLayout.Width == 800 And LoadedLayout.Height == 1280 And LoadedLayout.Scale == 1 Then
 		'800x1280, scale = 1 (160dpi)
 		
-		LeftMargin   = 96dip * LoadedLayout.Scale
+		LeftMargin   = 84dip * LoadedLayout.Scale
 		TopMargin    = 16dip * LoadedLayout.Scale
-		RightMargin  = 96dip * LoadedLayout.Scale
+		RightMargin  = 84dip * LoadedLayout.Scale
 		BottomMargin = 32dip * LoadedLayout.Scale
 		
 		'[0] Left, [1] Top, [2] Right, [3] Bottom
@@ -1006,9 +1006,9 @@ Private Sub LoadActivityLayout
 	Else If LoadedLayout.Width == 1280 And LoadedLayout.Height == 800 And LoadedLayout.Scale == 1 Then
 		'1280x800, scale = 1 (160dpi)
 		
-		LeftMargin   = 192dip * LoadedLayout.Scale
+		LeftMargin   = 136dip * LoadedLayout.Scale
 		TopMargin    = 16dip  * LoadedLayout.Scale
-		RightMargin  = 192dip * LoadedLayout.Scale
+		RightMargin  = 136dip * LoadedLayout.Scale
 		BottomMargin = 32dip  * LoadedLayout.Scale
 		
 		'[0] Left, [1] Top, [2] Right, [3] Bottom
