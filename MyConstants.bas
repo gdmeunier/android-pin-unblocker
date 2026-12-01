@@ -22,6 +22,15 @@ Sub Class_Globals
 	Public Const APPLICATION_HOMEPAGE_URL  As String = "https://github.com/gdmeunier/android-pin-unblocker"
 	Public Const APPLICATION_LICENSE       As String = "GNU GPL 3.0+"
 	
+	'ActionBar button icons (raw glyph from an icon font):
+	' - These are actually important
+	' - They belong to the AndroidPinUnblocker font
+	'
+	'Use these constants instead of directly writing using raw glyphs in
+	'your code, which might accidentally be lost due to text encoding [...]
+	Public Const ABOUT_ICON As String = Chr(0xE000)
+	Public Const USB_ICON   As String = Chr(0xE001)
+	
 	'Copyright status icons (raw glyph from an icon font):
 	' - These are actually important
 	' - They belong to the MaterialIcons font

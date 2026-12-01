@@ -1,15 +1,13 @@
 ﻿Build1=FLAG_SECURE,net.gdmeunier.pinunblocker
 Build2=NO_FLAG_SECURE,net.gdmeunier.pinunblocker,NO_FLAG_SECURE
-File1=About.png
+File1=AndroidPinUnblocker.otf
 File2=DirectUnblock.bal
 File3=Main.bal
 File4=Scan.bal
-File5=USB.png
-FileGroup1=Icons
+FileGroup1=Fonts
 FileGroup2=Layouts
 FileGroup3=Layouts
 FileGroup4=Layouts
-FileGroup5=Icons
 Group=Activities
 Library1=core
 Library2=ime
@@ -35,7 +33,7 @@ Module6=MyCryptography
 Module7=MyDialogs
 Module8=MyExceptions
 Module9=MyLifecycleTracking
-NumberOfFiles=5
+NumberOfFiles=4
 NumberOfLibraries=7
 NumberOfModules=16
 Version=12.5
@@ -43,8 +41,8 @@ Version=12.5
 
 #Region Project Attributes
 	#ApplicationLabel: Android PIN Unblocker
-	#VersionCode: 347
-	#VersionName: 5.24.15
+	#VersionCode: 348
+	#VersionName: 5.25.0
 	
 	'SupportedOrientations possible values: unspecified, landscape or portrait.
 	#SupportedOrientations: unspecified
@@ -1352,10 +1350,10 @@ Sub Activity_Create(FirstTime As Boolean)
 		LogColor($"[${ActivityName}-${LogContextId}] Activity_Create: The device is Android version is 3.0 or newer and the device display scale is 1.0 or higher"$, Colors.Blue)
 		
 		LogColor($"[${ActivityName}-${LogContextId}] Activity_Create: Adding the Direct Unblock menu as icon in the ActionBar"$, Colors.Blue)
-		Activity.AddMenuItem3("Direct Unblock", "mnuDirectUnblock", LoadBitmap(File.DirAssets, "USB.png"), True)
+		Activity.AddMenuItem3("Direct Unblock", "mnuDirectUnblock", ActionBarGlyphToBitmap(Constants.USB_ICON), True)
 		
 		LogColor($"[${ActivityName}-${LogContextId}] Activity_Create: Adding the About menu as icon in the ActionBar"$, Colors.Blue)
-		Activity.AddMenuItem3("About", "mnuAbout", LoadBitmap(File.DirAssets, "About.png"), True)
+		Activity.AddMenuItem3("About", "mnuAbout", ActionBarGlyphToBitmap(Constants.ABOUT_ICON), True)
 		
 	Else
 		LogColor($"[${ActivityName}-${LogContextId}] Activity_Create: The device is Android version is older than 3.0 or the device display scale is lower than 1.0"$, Colors.Blue)
@@ -1377,6 +1375,32 @@ Sub Activity_Create(FirstTime As Boolean)
 	imeActivity.AddHeightChangedEvent  'Must explicitly enable the "HeightChanged" event
 	
 	LogColor($"[${ActivityName}-${LogContextId}] Activity_Create: Sub return"$, Colors.Blue)
+End Sub
+
+'Now generating the bitmaps dynamically from a custom font (better scaling):
+' - The "Glyph" value is e.g. Chr(0xE000) [About] or Chr(0xE001) [USB]
+' - ActionBar glyphs are always in the "AndroidPinUnblocker.otf" font
+'
+Private Sub ActionBarGlyphToBitmap(Glyph As String) As Bitmap
+	
+	Dim GeneratedBitmap As Bitmap
+	GeneratedBitmap.InitializeMutable(32dip, 32dip) 'ActionBar buttons (with margins) are 32dip
+	
+	Dim TempCanvas As Canvas
+	TempCanvas.Initialize2(GeneratedBitmap)
+	
+	Dim ApplicationFont As Typeface = Typeface.LoadFromAssets("AndroidPinUnblocker.otf")
+	
+	'ActionBar button icons are normally 28dip,
+	'but here in this app I prefer smaller icons
+	'so I use 16dip instead
+	Dim FontSize    As Float  = 16dip
+	Dim GlyphHeight As Double = TempCanvas.MeasureStringHeight(Glyph, ApplicationFont, FontSize)
+	
+	TempCanvas.DrawText(Glyph, GeneratedBitmap.Width / 2, GeneratedBitmap.Height / 2 + GlyphHeight / 2, ApplicationFont, FontSize, Colors.White, "CENTER")
+	
+	Return GeneratedBitmap
+	
 End Sub
 
 Private Sub LoadActivityLayout
