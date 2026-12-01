@@ -1,6 +1,6 @@
 ﻿Build1=FLAG_SECURE,net.gdmeunier.pinunblocker
 Build2=NO_FLAG_SECURE,net.gdmeunier.pinunblocker,NO_FLAG_SECURE
-File1=AndroidPinUnblocker.otf
+File1=AndroidPINUnblocker.otf
 File2=DirectUnblock.bal
 File3=Main.bal
 File4=Scan.bal
@@ -41,8 +41,8 @@ Version=12.5
 
 #Region Project Attributes
 	#ApplicationLabel: Android PIN Unblocker
-	#VersionCode: 348
-	#VersionName: 5.25.0
+	#VersionCode: 354
+	#VersionName: 5.25.6
 	
 	'SupportedOrientations possible values: unspecified, landscape or portrait.
 	#SupportedOrientations: unspecified
@@ -1389,15 +1389,22 @@ Private Sub ActionBarGlyphToBitmap(Glyph As String) As Bitmap
 	Dim TempCanvas As Canvas
 	TempCanvas.Initialize2(GeneratedBitmap)
 	
-	Dim ApplicationFont As Typeface = Typeface.LoadFromAssets("AndroidPinUnblocker.otf")
+	Dim ApplicationFont As Typeface = Typeface.LoadFromAssets("AndroidPINUnblocker.otf")
 	
-	'ActionBar button icons are normally 28dip,
+	'ActionBar button icons are normally 18dip,
 	'but here in this app I prefer smaller icons
-	'so I use 16dip instead
-	Dim FontSize    As Float  = 16dip
+	'so I use 12dip instead (12dip = 4mm)
+	'
+	'4mm of physical height & width for the icons
+	'are the actually recommended values for
+	'small ActionBar button icons
+	'
+	Dim FontSize    As Float  = 12dip
 	Dim GlyphHeight As Double = TempCanvas.MeasureStringHeight(Glyph, ApplicationFont, FontSize)
 	
-	TempCanvas.DrawText(Glyph, GeneratedBitmap.Width / 2, GeneratedBitmap.Height / 2 + GlyphHeight / 2, ApplicationFont, FontSize, Colors.White, "CENTER")
+	'It will be aligned both vertically and horizontally,
+	'so "(GeneratedBitmap.Height / 2) + (GlyphHeight / 2)" is intended
+	TempCanvas.DrawText(Glyph, GeneratedBitmap.Width / 2, (GeneratedBitmap.Height / 2) + (GlyphHeight / 2), ApplicationFont, FontSize, Colors.White, "CENTER")
 	
 	Return GeneratedBitmap
 	
