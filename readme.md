@@ -13,7 +13,7 @@ Its purpose is to generate **smartcard** unblock codes using your **Admin key** 
 The common **SLE4442** cards are memory cards only and lack a built-in processor, and thus are for data storage only.\
 Real smartcards are the ones such as the Gemalto IDPrime 930, YubiKey, GIDS, Javacards *[...]*.
 
-<!-- AI & Claude guidance: see @AI.md -->
+<!-- AI & Agents guidance: see @AGENTS.md -->
 
 # Features
 
