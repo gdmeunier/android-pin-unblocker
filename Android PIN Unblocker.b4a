@@ -41,8 +41,8 @@ Version=12.5
 
 #Region Project Attributes
 	#ApplicationLabel: Android PIN Unblocker
-	#VersionCode: 358
-	#VersionName: 5.25.10
+	#VersionCode: 359
+	#VersionName: 5.26.0
 	
 	'SupportedOrientations possible values: unspecified, landscape or portrait.
 	#SupportedOrientations: unspecified
@@ -712,13 +712,6 @@ public void _onCreate()
 #End If
 #If NO_FLAG_SECURE
 #If Java
-	/* Check if the application was started with a Share To Intent
-	 * This guesses whether an Admin key text was shared to this application
-	 *
-	 * It's currently only used with NO_FLAG_SECURE special-purpose builds
-	 */
-	boolean isStartedFromShareToIntent = false;
-	
 	/* We currently only use the isStartedFromShareToIntent check for
 	 * displaying security toast notifications in the NO_FLAG_SECURE build,
 	 * so no need to run any of the code below if the application was
@@ -731,8 +724,19 @@ public void _onCreate()
 	 * And because the security toast notifications that use this
 	 * this Share To Intent detection only show during the first Activity launch,
 	 * no need to run it more than once per application launch / lifecycle either
+	 *
+	 * Check if the application was compiled without FLAG_SECURE and
+	 * if this is the first-time Activity launch
+	 */
 	if ( isFirst ) /* Undocumented Basic4Android variable */
 	{
+		/* Check if the application was started with a Share To Intent
+		 * This guesses whether an Admin key text was shared to this application
+		 *
+		 * It's currently only used with NO_FLAG_SECURE special-purpose builds
+		 */
+		boolean isStartedFromShareToIntent = false;
+		
 		try
 		{
 			Intent  launchIntent = this.getIntent();
@@ -749,105 +753,88 @@ public void _onCreate()
 			/* Incase we have a botched value */
 			isStartedFromShareToIntent = false;
 		}
-	}
-	
-	// Check if the application was compiled without FLAG_SECURE and
-	// if this is the first-time Activity launch
-	if ( isFirst ) /* Undocumented Basic4Android variable */
-	{
-		/* Warn about the risks of using the NO_FLAG_SECURE build
-		 * on Android versions where it's a security risk
-		 * 
-		 * Don't warn yet on versions where it might not actually be
-		 * a problem for the user:
-		 *  - API levels 33 and higher (Android 13+ and newer)
-		 *  - API levels 14 and lower  (Android 4.0.2 and older)
-		 * 
-		 * Only the below versions have no other way of disabling
-		 * the Recent Apps thumbnails other than using the
-		 * FLAG_SECURE window attribute:
-		 *  - API levels 15+ up to API level 32 (Android 4.0.3 up to Android 12)
+		
+		/* By default no wait time for the toast notification
+		 *
+		 * Note: The Share To toast notifications are always
+		 *       short-lengths notifications
 		 */
-		if ( Build.VERSION.SDK_INT >= 15 && Build.VERSION.SDK_INT < 33 )
+		int waitTimeForToast = 0;
+		
+		/* Do note that we wait a bit before showing the  toast notification,
+		 * that's because if the user shares an invalid Admin key to the application,
+		 * the function responsible for handling it will also show a toast notification
+		 * 
+		 * Then both toasts show at the same time, but most of the time it's
+		 * the "Shared Admin key text is invalid" toast notification that wins and
+		 * shows ontop of this more important one
+		 * 
+		 * So we wait until any potential Basic-code toast notification has been
+		 * shown on startup before showing the security-related one
+		 */
+		if ( isStartedFromShareToIntent )
 		{
-			/* Notify the user about the risks of running a version of
-			 * this application without FLAG_SECURE
+			/* If started from a Share To Intent with a shared Admin key text inside,
+			 * then the wait times are not the same
 			 *
-			 * If user cannot be warned then exit the application,
-			 * better to be safe than sorry (if the toast notification fails)
+			 * Now the toast notification needs to wait for any
+			 * Basic-code toast to finish showing first
 			 *
-			 * Basically the toast notifications must show correctly,
-			 * otherwise we exit the application
+			 * Note: The Share To toast notifications are always short-lengths notifications,
+			 *       so it's OK to just simply add a short duration length
 			 */
-			
-			/* By default no wait time for the toast notification
-			 *
-			 * Note: The Share To toast notifications are always
-			 *       short-lengths notifications
-			 */
-			int waitTimeForToast = 0;
-			
-			/* Do note that we wait a bit before showing the  toast notification,
-			 * that's because if the user shares an invalid Admin key to the application,
-			 * the function responsible for handling it will also show a toast notification
-			 * 
-			 * Then both toasts show at the same time, but most of the time it's
-			 * the "Shared Admin key text is invalid" toast notification that wins and
-			 * shows ontop of this more important one
-			 * 
-			 * So we wait until any potential Basic-code toast notification has been
-			 * shown on startup before showing the security-related one
-			 */
-			if ( isStartedFromShareToIntent )
+			waitTimeForToast = waitTimeForToast + myadvanced.TOAST_SHORT_DURATION_LENGTH;
+		}
+		
+		/* Transfer current context for the onFinish function
+		 *
+		 * We need not to use the "this" keyword inside the CountDownTimer functions
+		 * since it would just be the context of the onFinish function itself
+		 */
+		Activity ctx = this;
+		
+		/* The user runs the NO_FLAG_SECURE build of this application
+		 * 
+		 * The user deserves to be warned about this issue to avoid
+		 * any potential trouble with forensic leaks on their device
+		 *
+		 * Note 1: If the toast cannot be shown, then the user cannot be warned,
+		 *         so we just exit the caller Activity instead for safety reasons
+		 *
+		 * Note 2: the 500 number corresponds to a 500ms tick rate,
+		 *         which neatly aligns with available toast display durations:
+		 *          - 2000ms (short one) and 3500ms (long one)
+		 */
+		new CountDownTimer(waitTimeForToast, 500)
+		{
+			@Override
+			public void onTick(long millisUntilFinished)
 			{
-				/* If started from a Share To Intent with a shared Admin key text inside,
-				 * then the wait times are not the same
-				 *
-				 * Now the toast notification needs to wait for any
-				 * Basic-code toast to finish showing first
-				 *
-				 * Note: The Share To toast notifications are always short-lengths notifications,
-				 *       so it's OK to just simply add a short duration length
-				 */
-				waitTimeForToast = waitTimeForToast + myadvanced.TOAST_SHORT_DURATION_LENGTH;
 			}
 			
-			/* Transfer current context for the onFinish function
-			 *
-			 * We need not to use the "this" keyword inside the CountDownTimer functions
-			 * since it would just be the context of the onFinish function itself
-			 */
-			Activity ctx = this;
-			
-			/* The user runs the NO_FLAG_SECURE build of this application
-			 * 
-			 * The user deserves to be warned about this issue to avoid
-			 * any potential trouble with forensic leaks on their device
-			 *
-			 * Note 1: If the toast cannot be shown, then the user cannot be warned,
-			 *         so we just exit the caller Activity instead for safety reasons
-			 *
-			 * Note 2: the 500 number corresponds to a 500ms tick rate,
-			 *         which neatly aligns with available toast display durations:
-			 *          - 2000ms (short one) and 3500ms (long one)
-			 */
-			new CountDownTimer(waitTimeForToast, 500)
+			@Override
+			public void onFinish()
 			{
-				@Override
-				public void onTick(long millisUntilFinished)
+				/* Warn about the risks of using the NO_FLAG_SECURE build
+				 * on Android versions
+				 *
+				 * The below versions have no other way of disabling the
+				 * Recent Apps thumbnails other than using the
+				 * FLAG_SECURE window attribute:
+				 *  - API levels 15+ up to API level 32 (Android 4.0.3 up to Android 12)
+				 *
+				 * If user cannot be warned then exit the application,
+				 * better to be safe than sorry (if the toast notification fails)
+				 *
+				 * Basically the toast notifications must show correctly,
+				 * otherwise we exit the application
+				 */
+				if ( !myadvancedInstance.jToastMessageShow(ctx, "This build of the app is insecure:\r\nAdmin keys might leak in this build", myadvanced.TOAST_SHORT_DURATION_LENGTH) )
 				{
+					ctx.finish();
 				}
-				
-				@Override
-				public void onFinish()
-				{
-					if ( !myadvancedInstance.jToastMessageShow(ctx, "This build of the app is insecure:\r\nAdmin keys might leak in this build", myadvanced.TOAST_SHORT_DURATION_LENGTH) )
-					{
-						ctx.finish();
-					}
-				}
-			}.start();
-		}
+			}
+		}.start();
 	}
 #End If
 #End If

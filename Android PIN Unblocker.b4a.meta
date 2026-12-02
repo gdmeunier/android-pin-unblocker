@@ -1,4 +1,4 @@
-﻿ModuleBookmarks0=3526,1224,3720,3039,865,991,1925,2407,1782,1344
+﻿ModuleBookmarks0=3513,1211,3707,3026,852,978,1912,2394,1769,1331
 ModuleBookmarks1=2026,739,2242,432,532,2814,1333,1193
 ModuleBookmarks10=
 ModuleBookmarks11=
@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=MyCommon,Initialize,43,0,DirectUnblock,Process_Globals,478,0,Scan,Process_Globals,442,0,MyCommon,GetTextDisplayHeight,202,0,MyCommon,Class_Globals,28,4,Main,Process_Globals,923,0,MyConstants,Class_Globals,26,5,Main,Activity_Create,1340,2,Main,LoadActivityLayout,1384,0,Main,ActionBarGlyphToBitmap,1356,6
+NavigationStack=MyCommon,Initialize,43,0,DirectUnblock,Process_Globals,478,0,Scan,Process_Globals,442,0,MyCommon,GetTextDisplayHeight,202,0,MyCommon,Class_Globals,28,4,Main,Process_Globals,923,0,MyConstants,Class_Globals,26,5,Main,Activity_Create,1340,2,Main,LoadActivityLayout,1384,0,Main,ActionBarGlyphToBitmap,1356,6,MyAdvanced,Initialize,432,0
 SelectedBuild=0
 VisibleModules=1,16,11,12,13
