@@ -2218,15 +2218,10 @@ Private Sub btnProceedToUnblock_Click
 End Sub
 
 Private Sub DirectUnblockThread_Ended(Success As Boolean, ErrorIfAny As String)
-	
 	'Inform any waiting function about the Thread death
 	'incase it terminated prematurely before being able
 	'to send its own return message directly
-	'
-	'This one uses IsSuccessful = False (NOT IsFailed = True)
 	
-	'Somehow Basic4Android deliberately sets it to True
-	'even if the Thread did NOT die from a failure
 	If ErrorIfAny <> Null And ErrorIfAny <> "" Then
 		
 		'Add an asynchronous sleep delay (async Sleep):
@@ -2239,6 +2234,7 @@ Private Sub DirectUnblockThread_Ended(Success As Boolean, ErrorIfAny As String)
 		'
 		Sleep(40)
 		
+		'This one uses IsSuccessful = False (NOT IsFailed = True)
 		CallSubDelayed3(Me, "SendPinUnblockAPDUSequence_Completed", False, DirectUnblockThread.Error)
 		
 	End If

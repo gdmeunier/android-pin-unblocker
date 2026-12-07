@@ -34,20 +34,24 @@ import java.util.ArrayList;
 import android.content.Context;
 import android.app.Service;
 
+/* For explicit Android 14+ foreground service type support (API level 34+)
+ * Actually API level 29+ but only started being required on API level 34+
+ */
+import android.content.pm.ServiceInfo;
+
 import android.os.*;
 import android.os.Process; // This one must be explicitly imported
 
 import net.gdmeunier.pinunblocker.R; // Must match the application's package name
 
-// For explicit Android 14+ foreground service type support (API level 34+)
-import android.content.pm.ServiceInfo;
+/* Use AndroidX's "Compat" classes for better compatibility,
+ * provided by the LightRuntimePermissions Basic4Android library
+ */
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.app.NotificationCompat;
 
 // For Android 8+ notifications support (API level 26+)
-import android.app.NotificationChannel;
-
-import android.app.NotificationManager;
-import android.app.Notification;
-import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationChannelCompat;
 
 import android.media.AudioManager;
 import android.content.ContentResolver;
@@ -111,8 +115,8 @@ private int activeProtocol     = Reader.PROTOCOL_UNDEFINED;
 
 private mysmartcardreader SmartcardReaderProxy = null;
 
-private NotificationManager notifyMgr;
-private PowerManager        powerMgr;
+private NotificationManagerCompat notifyMgr;
+private PowerManager              powerMgr;
 
 // Temporary properties
 private BroadcastReceiver detachReceiver;
@@ -286,10 +290,10 @@ public void jService_Create()
 	// Provide the package name directly to the MySmartcardReader class
 	SmartcardReaderProxy = new mysmartcardreader();
 	
-	// e.g. "net.gdmeunier.pinunblocker$smartcard"
-	notifyChannelId = PACKAGE_NAME+"$smartcard";
+	// e.g. "net.gdmeunier.pinunblocker.smartcard"
+	notifyChannelId = PACKAGE_NAME+".smartcard";
 	
-	notifyMgr = (NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
+	notifyMgr = NotificationManagerCompat.from(smartcard.this);
 	powerMgr  = (PowerManager)getSystemService(Context.POWER_SERVICE);
 	
 	toastThread         = new HandlerThread("SmartcardServiceToastThread",         Process.THREAD_PRIORITY_BACKGROUND);
@@ -456,15 +460,10 @@ Public Sub Service_Message(ServiceRequest As MyServiceRequest)
 End Sub
 
 Private Sub SmartcardMessageThread_Ended(Success As Boolean, ErrorIfAny As String)
-	
 	'Inform any waiting function about the Thread death
 	'incase it terminated prematurely before being able
 	'to send its own return message directly
-	'
-	'This one uses IsSuccessful = False (NOT IsFailed = True)
 	
-	'Somehow Basic4Android deliberately sets it to True
-	'even if the Thread did NOT die from a failure
 	If ErrorIfAny <> Null And ErrorIfAny <> "" Then
 		
 		'Release the active operation lock (before sending the reply)
@@ -475,6 +474,7 @@ Private Sub SmartcardMessageThread_Ended(Success As Boolean, ErrorIfAny As Strin
 			Dim ServiceResponse As MyServiceResponse
 			ServiceResponse.Initialize(LastServiceRequest)
 			
+			'This one uses IsSuccessful = False (NOT IsFailed = True)
 			ServiceResponse.SetIsSuccessful(False)
 			ServiceResponse.SetReply(SmartcardMessageThread.Error)
 			
@@ -718,15 +718,10 @@ public void jSetNotificationsAllowed(final boolean isAllowed)
 #End If
 
 Private Sub SmartcardOperationThread_Ended(Success As Boolean, ErrorIfAny As String)
-	
 	'Inform any waiting function about the Thread death
 	'incase it terminated prematurely before being able
 	'to send its own return message directly
-	'
-	'This one uses IsSuccessful = False (NOT IsFailed = True)
 	
-	'Somehow Basic4Android deliberately sets it to True
-	'even if the Thread did NOT die from a failure
 	If ErrorIfAny <> Null And ErrorIfAny <> "" Then
 		
 		'Add an asynchronous sleep delay (async Sleep):
@@ -739,6 +734,7 @@ Private Sub SmartcardOperationThread_Ended(Success As Boolean, ErrorIfAny As Str
 		'
 		Sleep(40)
 		
+		'This one uses IsSuccessful = False (NOT IsFailed = True)
 		'This one uses a String Array indeed
 		CallSubDelayed3(Me, "RunInSmartcardOperationThread_Completed", False, Array As String(SmartcardOperationThread.Error))
 		
@@ -1036,20 +1032,24 @@ private void jNotifyAllWaitLocks()
 }
 #End If
 
-'This event will be raised when the user removes the app from the recent apps list
-Sub Service_TaskRemoved
-	
-	'Stop the Service
-	StopService(Me)
-	
-End Sub
+'Unused code:
+' - This event will be raised when the user removes the app from the recent apps list
+'
+'Sub Service_TaskRemoved
+'	
+'	'Stop the Service
+'	StopService(Me)
+'	
+'End Sub
 
-'Return true to allow the OS default exceptions handler to handle the uncaught exception
-Sub Application_Error(Error As Exception, StackTrace As String) As Boolean
-	
-	Return True
-	
-End Sub
+'Unused code:
+' - Return true to allow the OS default exceptions handler to handle the uncaught exception
+'
+'Sub Application_Error(Error As Exception, StackTrace As String) As Boolean
+'	
+'	Return True
+'	
+'End Sub
 
 '----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- -----
 
@@ -1157,15 +1157,15 @@ private void jShowNotification(final int notificationID, final String msg, final
 		//
 		// API level 1+ (Android Base 1.x)
 		//
-		Uri.Builder soundUriBuilder = new Uri.Builder();
-		            soundUriBuilder.scheme(ContentResolver.SCHEME_ANDROID_RESOURCE);
-		            soundUriBuilder.authority(PACKAGE_NAME);
-		            soundUriBuilder.path("raw/notification_sound");
+		Uri.Builder soundUriBuilder = new Uri.Builder()
+		            	.scheme(ContentResolver.SCHEME_ANDROID_RESOURCE)
+		            	.authority(PACKAGE_NAME)
+		            	.path("raw/notification_sound");
 		
 		soundUri = soundUriBuilder.build();
 	}
 	
-	NotificationCompat.Builder builder = new NotificationCompat.Builder(smartcard.this);
+	NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(smartcard.this);
 	
 	try
 	{
@@ -1176,13 +1176,14 @@ private void jShowNotification(final int notificationID, final String msg, final
 		if ( Build.VERSION.SDK_INT >= 21 )
 		{
 			// Set the large icon first before the small one
-			builder.setLargeIcon(myadvancedInstance.jGetBitmapFromResourceId(this, R.mipmap.ic_launcher));
+			notificationBuilder.setLargeIcon(myadvancedInstance.jGetBitmapFromResourceId(this, R.mipmap.ic_launcher));
 		}
-		builder.setSmallIcon(R.drawable.ic_stat_card);
-		builder.setContentTitle(APPLICATION_NAME);
-		builder.setContentText(msg);
-		builder.setCategory(Notification.CATEGORY_SERVICE);
-		builder.setOngoing(true); // Always make Service notifications 'ongoing'
+		notificationBuilder
+			.setSmallIcon(R.drawable.ic_stat_card)
+			.setContentTitle(APPLICATION_NAME)
+			.setContentText(msg)
+			.setCategory(NotificationCompat.CATEGORY_SERVICE)
+			.setOngoing(true); // Always make Service notifications 'ongoing'
 	}
 	catch (Exception e)
 	{
@@ -1190,7 +1191,7 @@ private void jShowNotification(final int notificationID, final String msg, final
 	}
 	
 	/* Android 7.1 and earlier (API levels <= 25):
-	 *  - Newer versions likeAndroid 8+ (API level 26+)
+	 *  - Newer versions like Android 8+ (API level 26+)
 	 *    don't need these attributes to be set,
 	 *    it's set on a notification channel instead
 	 */
@@ -1201,65 +1202,91 @@ private void jShowNotification(final int notificationID, final String msg, final
 			//
 			// Deprecated since API level 26+ (Android 8+)
 			//
-			builder.setPriority(NotificationCompat.PRIORITY_MAX);
+			notificationBuilder.setPriority(NotificationCompat.PRIORITY_MAX);
 			
 		    if ( withSound )
 			{
 				// STREAM_ALARM (API level 1+) or STREAM_NOTIFICATION (API level 3+)
-				builder.setSound(soundUri, AudioManager.STREAM_NOTIFICATION);
+				notificationBuilder.setSound(soundUri, AudioManager.STREAM_NOTIFICATION);
 		    }
 			if ( useLights )
 			{
-				builder.setDefaults(Notification.DEFAULT_LIGHTS);
+				notificationBuilder.setDefaults(NotificationCompat.DEFAULT_LIGHTS);
 			}
 		}
 		catch (Exception e)
 		{
-			throw new NotificationException("Failed to prepare the NotificationCompat.Builder sound & led light properties");
+			throw new NotificationException("Failed to prepare the NotificationCompat.Builder sound & LED light properties");
 		}
 	}
 	else if ( Build.VERSION.SDK_INT >= 26 )
 	{
-		NotificationChannel notifyChannel = new NotificationChannel(
+		NotificationChannelCompat.Builder notifyChannelBuilder = new NotificationChannelCompat.Builder(
 			notifyChannelId,
-			notifyChannelName,
-			NotificationManager.IMPORTANCE_HIGH
+			NotificationManagerCompat.IMPORTANCE_HIGH
 		);
 		
 		try
 		{
-		    notifyChannel.setDescription(notifyChannelDesc);
-			notifyChannel.enableLights(useLights);
-			notifyChannel.enableVibration(false);
+			notifyChannelBuilder
+				.setName(notifyChannelName)
+		    	.setDescription(notifyChannelDesc)
+				.setLightsEnabled(useLights)
+				.setVibrationEnabled(false);
 		}
 		catch (Exception e)
 		{
-			throw new NotificationException("Failed to prepare the NotificationChannel generic properties");
+			throw new NotificationException("Failed to prepare the NotificationChannelCompat.Builder generic properties");
 		}
+		
+		AudioAttributes audioAttributes = null;
 		
 	    if ( withSound )
 		{
-	        AudioAttributes audioAttributes = new AudioAttributes.Builder()
-	            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION) /* This is a real Android typo */
-	            .setUsage(AudioAttributes.USAGE_NOTIFICATION)        /* USAGE_ALARM or USAGE_NOTIFICATION */
-	            .build();
-			
-			notifyChannel.setSound(soundUri, audioAttributes);
+			try
+			{
+		        audioAttributes = new AudioAttributes.Builder()
+		            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+						/* ^ This is a real Android typo */
+		            .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+						/* ^ USAGE_ALARM, USAGE_NOTIFICATION or USAGE_NOTIFICATION_EVENT */
+					.setFlags(AudioAttributes.FLAG_AUDIBILITY_ENFORCED)
+						/* ^ Make sure the sound cans be heard (if volume too low etc) */
+		            .build();
+				
+				notifyChannelBuilder.setSound(soundUri, audioAttributes);
+				
+				/* Theorically we shouldn't need to set the sound
+				 * on the NotificationCompat.Builder for Android 8+,
+				 * but it seems that some Android phones in the real-world
+				 * dishonor this Android specification and require it anyway
+				 *
+				 * Otherwise devices such as the Wiko ViewMax on Android 8.1
+				 * actually just play the default notification sound
+				 * instead of our custom one
+				 */
+				// STREAM_ALARM (API level 1+) or STREAM_NOTIFICATION (API level 3+)
+				notificationBuilder.setSound(soundUri, AudioManager.STREAM_NOTIFICATION);
+			}
+			catch (Exception e)
+			{
+				throw new NotificationException("Failed to prepare the (NotificationChannel/Notification)Compat.Builder audio properties");
+			}
 	    }
 		
 		try
 		{
-			notifyMgr.createNotificationChannel(notifyChannel);
+			notifyMgr.createNotificationChannel(notifyChannelBuilder.build());
 			
 			/* For Android 8+ notifications support (API level 26+):
 			 *  - NotificationChannel is only available on Android 8+ (API level 26+)
 			 */
 			// For the NotificationCompat.Builder Object
-			builder.setChannelId(notifyChannelId);
+			notificationBuilder.setChannelId(notifyChannelId);
 		}
 		catch (Exception e)
 		{
-			throw new NotificationException("Failed to prepare the NotificationChannel channel ID");
+			throw new NotificationException("Failed to prepare the NotificationChannelCompat channel ID");
 		}
 	}
 	
@@ -1282,11 +1309,11 @@ private void jShowNotification(final int notificationID, final String msg, final
 				 * automatically uses the appropriate type(s) from
 				 * the application's manifest file incase it gets updated, etc
 				 */
-				startForeground(notificationID, builder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
+				startForeground(notificationID, notificationBuilder.build(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
 			}
 			else
 			{
-				startForeground(notificationID, builder.build());
+				startForeground(notificationID, notificationBuilder.build());
 			}
 		}
 		catch (Exception e)
@@ -1298,11 +1325,11 @@ private void jShowNotification(final int notificationID, final String msg, final
 	{
 		try
 		{
-			notifyMgr.notify(notificationID, builder.build());
+			notifyMgr.notify(notificationID, notificationBuilder.build());
 		}
 		catch (Exception e)
 		{
-			throw new NotificationException("Failed to actually broadcast the notification with NotificationManager.notify");
+			throw new NotificationException("Failed to actually broadcast the notification with NotificationManagerCompat.notify");
 		}
 	}
 }

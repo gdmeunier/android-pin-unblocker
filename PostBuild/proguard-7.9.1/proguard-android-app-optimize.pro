@@ -112,8 +112,8 @@
 
 # acssmc library (smartcard)
 # Seemingly it somehow must not be optimized (if library version is older than 1.1.6)
--keep class com.acs.smartcard.**
--keepclassmembers class com.acs.smartcard.** {
+-keep,allowshrinking class com.acs.smartcard.**
+-keepclassmembers,allowshrinking class com.acs.smartcard.** {
     *;
 }
 

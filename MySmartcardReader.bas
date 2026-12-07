@@ -230,7 +230,7 @@ public String sendSpecificAPDU(String apduHexString, Reader mReader, final int i
 				
 			default:
 				throw new ApduReplyException(
-					String.format("APDU response indicates failure (%s)",
+					String.format("APDU response status not recognized (%s)",
 						myconverters.jHexStringFromBytes(new byte[] {rsp[rsp.length - 2], rsp[rsp.length - 1]})
 					)
 				);
@@ -295,7 +295,7 @@ private byte[] getResponse(int len, Reader mReader, final int iSlotNum) throws S
 			
 		default:
 			throw new ApduReplyException(
-				String.format("APDU response indicates failure (%s)",
+				String.format("APDU response status not recognized (%s)",
 					myconverters.jHexStringFromBytes(new byte[] {rsp[rsp.length - 2], rsp[rsp.length - 1]})
 				)
 			);
@@ -306,8 +306,7 @@ private ApduSwCode validateResponse(final byte[] rsp) throws ApduReplyException
 {
 	if ( rsp.length >= 2 )
 	{
-		if ( rsp[rsp.length - 2] == (byte)0x90 &&
-		     rsp[rsp.length - 1] == (byte)0x00 )
+		if ( rsp[rsp.length - 2] == (byte)0x90 )
 		{
 			return ApduSwCode.OK;
 		}
@@ -352,26 +351,61 @@ private ApduSwCode validateResponse(final byte[] rsp) throws ApduReplyException
 	 * Thanks to: https://smartcardfyi.com/glossary/apdu-response-codes/
 	 */
 	
-	ApduReplyException apduEx = new ApduReplyException(
-		String.format("APDU response indicates failure (%s)",
-			myconverters.jHexStringFromBytes(new byte[] {rsp[rsp.length - 2], rsp[rsp.length - 1]})
-		)
-	);
-	
-	/* ***** **
-	apduEx.setSwStatusCode(rsp);
+	ApduReplyException apduEx;
 	
 	if ( rsp[rsp.length - 2]         == (byte)0x63 &&
 	    (rsp[rsp.length - 1] & 0xF0) == (byte)0xC0 )
 	{
-		apduEx.prependLineToLogs(String.format("Verify failed (63Cx): %X tries left", rsp[rsp.length - 1] & 0x0F));
+		apduEx = new ApduReplyException(String.format("Verify failed (63Cx): %X tries left", rsp[rsp.length - 1] & 0x0F));
 	}
 	else if ( rsp[rsp.length - 2] == (byte)0x69 &&
 	          rsp[rsp.length - 1] == (byte)0x83 )
 	{
-		apduEx.prependLineToLogs("Authentication blocked (6983)");
+		apduEx = new ApduReplyException("Authentication blocked (6983)");
 	}
-	** ***** */
+	else
+	{
+		StringBuilder apduErrorCause = new StringBuilder("Command APDU ");
+		
+		switch ( rsp[rsp.length - 2] & 0xFF )
+		{
+			case 0x62:
+				apduErrorCause.append("completed with warning (non-volatile memory unchanged)");
+				break;
+			case 0x63:
+				apduErrorCause.append("completed with warning (non-volatile memory changed)");
+				break;
+				
+			case 0x64:
+			case 0x65:
+			case 0x66:
+				apduErrorCause.append("execution error");
+				break;
+				
+			case 0x67:
+				apduErrorCause.append("length is wrong");
+				break;
+			case 0x68:
+				apduErrorCause.append("CLA byte is unsupported");
+				break;
+			case 0x69:
+				apduErrorCause.append("is not allowed");
+				break;
+			case 0x6A:
+				apduErrorCause.append("has wrong P1-P2 parameters");
+				break;
+				
+			default:
+				apduErrorCause.append("reply status not recognized");
+		}
+		
+		apduEx = new ApduReplyException(
+			String.format("%1$s (%2$s)",
+				apduErrorCause.toString(),
+				myconverters.jHexStringFromBytes(new byte[] {rsp[rsp.length - 2], rsp[rsp.length - 1]})
+			)
+		);
+	}
 	
 	throw apduEx;
 }
