@@ -1,12 +1,20 @@
+
+# Generic .gitignore values for Windows
+# =====================================
+
+# Desktop.ini files:
+#  - Desktop.ini files in subfolders are
+#    automatically ignored as well
 #
+#  - No need to write "**/desktop.ini"
+#
+desktop.ini
+
 # Basic4Android .gitignore template
-#
+# =================================
 
 # Auto-backups
 AutoBackups/*
-
-# Don't ignore pre-configured App icon
-!Objects/res/drawable/icon.png
 
 # APK generator
 Objects/*
@@ -14,45 +22,43 @@ Objects/*
 # APK files
 *.apk
 
-# Desktop.ini files
-#  - Desktop.ini files in subfolders are
-#    automatically ignored as well
-#  - No need to write "**/desktop.ini"
-desktop.ini
+# Don't ignore pre-configured App icon
+!Objects/res/drawable/icon.png
 
-#
 # Specific to Android PIN Unblocker
-#
+# =================================
 
-# Releases folder
-Releases/*
-
-# Recaf program folder
-Recaf/*
-
-# Don't ignore the MyApkTool EXE file only
-!MyApkTool/MyApkTool.7z.001
-!MyApkTool/MyApkTool.7z.002
-!MyApkTool/MyApkTool.7z.003
-!MyApkTool/MyApkTool.exe.sha256
+# Keystore folder
+Keystore/*
 
 # MyApkTool Pro program folder
 MyApkTool/*
 
-# Don't ignore the local acssmc library mirror
-# Because you know, manufacturers love removing
-# their old download links at a whim,
-# and if we don't backup these files,
-# they will become lost because nobody backed them up
-!Obsolete/Libraries/*
+# Recaf program folder
+Recaf/*
 
-# Some obsolete assets that are no longer used,
-# but perhaps people might like having them preserved
+# Releases folder
+Releases/*
+
+# Obsolete folder
+Obsolete/*
+
+# Keep the debug signing Keystore & readme file
+!Keystore/debug.keystore
+!Keystore/readme.txt
+
+# Keep the vendored MyApkTool Pro bundle
+!MyApkTool/MyApkTool.7z.001
+!MyApkTool/MyApkTool.7z.002
+!MyApkTool/MyApkTool.7z.003
+!MyApkTool/MyApkTool.sha256
+!MyApkTool/patched-APK-signing-tools.zip
+
+# Keep the obsolete assets that are no longer used,
+# perhaps people might like having them preserved
 !Obsolete/Files/*
 !Obsolete/Icons/*
+!Obsolete/Libraries/*
 !Obsolete/Scratchpad/*
-
-# Ignore the Obsolete folder
-Obsolete/*
 
 
