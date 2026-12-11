@@ -1,6 +1,6 @@
 
 <p align="center">
-	<img src="./Obsolete/Scratchpad/android-app-icon/ic_launcher.svg" width="200px" height="200px"/>
+	<img src="./Screenshots/ic_launcher_readme.svg" width="128px" height="128px"/>
 </p>
 
 # Android PIN Unblocker
@@ -162,7 +162,7 @@ Most likely any similar product from these brands are supported.
 For generic products such as **GIDS** applets installed on a **Javacard** or similar *GIDS* smartcards, support for them has also been added to **Android PIN Unblocker**, albeit I cannot formally test its support because I don't myself have a *Javacard* with a GIDS applet yet.\
 *However, the support of GIDS smartcard most likely works without errors, since there's no reason for it to fail from my thorough re-reads of the code.*
 
-For the smartcard readers, all brands of smartcard readers are supported (including those not from ACS), thanks to a specially modified version of ACS's `acssmc` library (supports both T0 and T1 smartcards with both APDU and TPDU-based smartcard readers).
+For the smartcard readers, all brands of smartcard readers are supported (including those not from ACS), thanks to a specially modified version of ACS's `acssmc` library (supports both **T0** and **T1** smartcards, with both **APDU** and **TPDU**-based smartcard readers).
 
 <div style="page-break-before: always;"></div>
 <p></p>
