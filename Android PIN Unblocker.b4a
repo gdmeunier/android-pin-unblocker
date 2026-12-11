@@ -41,8 +41,8 @@ Version=12.5
 
 #Region Project Attributes
 	#ApplicationLabel: Android PIN Unblocker
-	#VersionCode: 361
-	#VersionName: 5.26.2
+	#VersionCode: 362
+	#VersionName: 5.26.3
 	
 	'SupportedOrientations possible values: unspecified, landscape or portrait.
 	#SupportedOrientations: unspecified
@@ -65,7 +65,10 @@ Version=12.5
 	'
 	'The Working Directory of all project options and custom build actions is always
 	'the "Objects" folder, just so you know about it
-	#SignKeyFile:      "..\Keystore\debug.keystore"
+	'
+	'For "#SignKeyFile" no need to add quotes ("),
+	'they get automatically added by Basic4Android
+	#SignKeyFile:      ..\Keystore\debug.keystore
 	#SignKeyAlgorithm: -digestalg SHA1 -sigalg SHA256withRSA
 	#SignKeyAlias:     androiddebugkey
 	#SignKeyPassword:  android

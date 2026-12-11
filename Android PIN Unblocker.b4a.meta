@@ -1,4 +1,4 @@
-﻿ModuleBookmarks0=3509,1211,3703,3026,852,978,1912,2394,1769,1331
+﻿ModuleBookmarks0=3512,1214,3706,3029,855,981,1915,2397,1772,1334
 ModuleBookmarks1=2026,739,2238,432,532,2810,1333,1193
 ModuleBookmarks10=
 ModuleBookmarks11=
@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=MySynchronousSleep,SynchronousSleepThread_Ended,28,0,Smartcard,RequestPostNotificationsPermissionHelper,687,0,Smartcard,SetNotificationsAllowed,706,0,Smartcard,RunInSmartcardOperationThread,833,0,Smartcard,Service_Create,290,0,Main,DirectUnblockThread_Ended,3491,0,MySmartcardReader,Initialize,402,0,Smartcard,SmartcardOperationThread_Ended,718,0,Smartcard,Service_Destroy,1348,0
+NavigationStack=MySynchronousSleep,SynchronousSleepThread_Ended,28,0,Smartcard,RequestPostNotificationsPermissionHelper,687,0,Smartcard,SetNotificationsAllowed,706,0,Smartcard,RunInSmartcardOperationThread,833,0,Main,DirectUnblockThread_Ended,3491,0,MySmartcardReader,Initialize,402,0,Smartcard,SmartcardOperationThread_Ended,718,0,Smartcard,Service_Destroy,1331,0,Smartcard,Service_Create,268,0
 SelectedBuild=0
 VisibleModules=1,16,11,12,13
