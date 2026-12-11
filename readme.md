@@ -23,7 +23,7 @@ Real smartcards are the ones such as the Gemalto IDPrime 930, YubiKey, GIDS, Jav
 > This application now also supports direct unblock over **USB-OTG** (*On-The-Go*), so it's possible to generate *Response codes* for input on a computer, but you can also directly process the PIN unblock **on your phone**.\
 > Both chip-based **smartcards** and USB **tokens** are supported.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Generate the Unblock code
@@ -36,7 +36,7 @@ The supported algorithms for unblock code generation are **3DES**, **2DES**, **A
 
 The algorithm to use is automatically determined by the application based on your *Admin key* and *Request code*.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Hide & reveal the Admin key
@@ -49,7 +49,7 @@ You can thus now easily type your **Admin key** once, then hide it with the appr
 
 This way nobody accidentally grabs a picture of your *Admin key* while unblocking your employees' smartcards.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Scan QR code for Request code
@@ -62,7 +62,7 @@ It's typically used alongside a PC application such as **[CodeTwo QR Code Reader
 You can as shown in the above screenshot toggle the flashlight and also switch between the front and rear sides (if your device has atleast two cameras).\
 The decoded *Request code* then gets automatically written to the appropriate text field once detected.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Generate Admin key text hashes
@@ -75,7 +75,7 @@ The possible choices are currently **SHA-256** and **SHA-512** only.
 
 The generated hash will automatically replace the previous **Admin key** text.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Share the Response code
@@ -92,7 +92,7 @@ Otherwise you could *e.g.* type the *Response code* automatically on employees' 
 > You can also generally type passwords & sensitive input material using your phone and the USB [InputStick](https://inputstick.com/) device, which is hardware and works for full-disk encryption as well.\
 > It also has a KeePass2Android plugin, for example.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Share Admin keys to the App
@@ -109,7 +109,7 @@ The app discards shared texts that are invalid *Admin keys* and will simply beha
 *There is no maximum length limit to the shared Admin key texts, but it must be atleast **32** characters long, be Hexadecimal and have an even length.\
 You may later trim the length of the text as desired from within the app, so you can share entire-length hashes to it if you wish.*
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Prevent disclosing Admin keys
@@ -125,7 +125,7 @@ This feature prevents accidental disclosure of your *Admin key* while *e.g.* unb
 >
 > If clipboard history cannot be disabled on your phone then *don't use the clipboard at all*, or use a password manager with a built-in secure keyboard (*e.g.* [KeePassDX](https://apt.izzysoft.de/fdroid/index/apk/com.kunzisoft.keepass.libre?repo=archive) with its *Magic Keyboard*, recommended version **3.2.0** for older devices).
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 You can also type your original text in the `Admin Key` field and directly generate a **SHA-256** or **SHA-512** hash of it within this app, by long-pressing the hashing buttons.
@@ -134,7 +134,7 @@ Long-pressing the *SHA-256* or *SHA-512* buttons actually generates the hash but
 
 It's additionally possible to make the `Admin Key` field unrevealable directly, without generating any text hash first, by long-clicking the `No Visibility` button (barred eye icon) next to the `Hash` one.
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Direct unblock over USB-OTG
@@ -148,7 +148,7 @@ You can therefore use a small USB-OTG adapter for your phone (might be *micro-US
 The currently supported *smartcard* and USB *token* brands are **Gemalto** (*SafeNet*) and **ActivID** (*HID Global*).\
 *For Gemalto-branded PKI smartcards and USB tokens, it's possible to also unblock any of the additional PINs such as Role #3 to Role #7.*
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 The tested devices include both **T=0** and **T=1** smartcards and tokens:
@@ -162,9 +162,9 @@ Most likely any similar product from these brands are supported.
 For generic products such as **GIDS** applets installed on a **Javacard** or similar *GIDS* smartcards, support for them has also been added to **Android PIN Unblocker**, albeit I cannot formally test its support because I don't myself have a *Javacard* with a GIDS applet yet.\
 *However, the support of GIDS smartcard most likely works without errors, since there's no reason for it to fail from my thorough re-reads of the code.*
 
-For the smartcard readers, all brands of smartcard readers are supported, using a specially modified version of ACS's `acssmc` library (supports T0, T1 and TPDU card readers).
+For the smartcard readers, all brands of smartcard readers are supported (including those not from ACS), thanks to a specially modified version of ACS's `acssmc` library (supports both T0 and T1 smartcards with both APDU and TPDU-based smartcard readers).
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 ## Wide device compatibility `Android 2.3.2+`
@@ -177,9 +177,9 @@ All hardware functionality of this application are also marked as optional inste
 If your mobile device doesn't support some hardware functionality, then only the specific features that rely on it get disabled while allowing you to use all other features that work on your device.\
 This includes **USB-OTG**, **Camera** and **Flashlight** functionalities.
 
-*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1.1**, **7.1** and **8.1** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
+*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1**, **5.1.1**, **7.0**, **7.1** and **8.1** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 # License
@@ -196,7 +196,7 @@ Modify the app's package name | Allowed | Security / Hardening
 Sign the app with a different key | Allowed | Security / Hardening
 Compile the app from source | Allowed | Security / Hardening
 
-<div style="page-break-before:always"></div>
+<div style="page-break-before: always;"></div>
 <p></p>
 
 # Legalese
@@ -219,6 +219,7 @@ Asset name | Author | License | Commercial use
 [EMV Chip Golden Icons Set](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
 [Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
 [MyApkTool Pro](https://github.com/alisakkaf/MyApkTool-Pro) | Ali Sakkaf | [MIT License](https://github.com/alisakkaf/MyApkTool-Pro/blob/main/LICENSE) | Allowed
+[7-Zip](https://7-zip.org/) | Igor Pavlov | [LGPL 2.1](https://7-zip.org/license.txt) | Allowed
 [dex2jar](https://github.com/pxb1988/dex2jar) | pxb1988 | [Apache 2.0](https://github.com/pxb1988/dex2jar/blob/2.x/LICENSE.txt) | Allowed
 [Google R8](https://r8.googlesource.com/r8/+/refs/heads/main/README.md) | The Android Open Source Project | [Eclipse Distribution License 1.0](https://maven.google.com/web/index.html#com.android.tools:r8:9.1.31) | Allowed
 [ProGuard](https://github.com/Guardsquare/proguard) | Guardsquare | [GPL 2.0](https://github.com/Guardsquare/proguard/blob/master/LICENSE) | Allowed
