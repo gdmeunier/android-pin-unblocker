@@ -1,0 +1,117 @@
+#
+# Minimal issue report template for Android PIN Unblocker,
+# with very minimal use of specialized form fields and
+# the ability for the user to express the issue with
+# more freedom in a Free-Form section
+#
+# Form fields should be used to extract more information
+# from the user about the issue, incase the user
+# has trouble explaining what their problem is
+#
+# Form fields should not be used to force the user to
+# fill in the form just for respecting a specific
+# visual template or force them to 'make it look better'
+#
+name: Issue Report
+description: Reporting a problem with the application.
+title: "[Issue]: "
+assignees:
+  - gdmeunier
+type: issue
+body:
+- type: markdown
+  attributes:
+    value: "You can leave not-applicable fields blank."
+- type: markdown
+  id: title
+  attributes:
+    value: "# Issue Report"
+- type: markdown
+  id: summary
+  attributes:
+    value: "## Summary"
+- type: textarea
+  attributes:
+    label: "What is the issue?"
+    description: "Describe what the problem is (in a summarized form)."
+    placeholder: |
+      ...
+  validations:
+    required: true
+    min_length: 10
+- type: markdown
+  id: hardware
+  attributes:
+    value: "## Hardware"
+- type: checkboxes
+  attributes:
+    label: "What kind of hardware do you have?"
+    description: "Check the boxes that apply (hardware that you have)."
+    options:
+      - label: "Mobile phone or tablet"
+        required: true
+      - label: "USB-OTG adapter"
+        required: false
+      - label: "Smartcard (USB token)"
+        required: false
+      - label: "Smartcard (chip-card)"
+        required: false
+      - label: "Smartcard reader"
+        required: false
+      - label: "Computer"
+        required: false
+- type: markdown
+  id: software
+  attributes:
+    value: "## Software"
+- type: input
+  attributes:
+    label: "Application version"
+    description: "Which version of Android PIN Unblocker are you using?"
+    placeholder: |
+      e.g. 5.26.5
+  validations:
+    required: true
+    min_length: 3
+- type: input
+  attributes:
+    label: "Android OS version"
+    description: "Which version of Android are you using?"
+    placeholder: |
+      e.g. 5.1.1
+  validations:
+    required: true
+- type: input
+  attributes:
+    label: "Computer OS version"
+    description: "Which operating system version is your computer running?"
+    placeholder: |
+      e.g. Windows 7 SP1
+  validations:
+    required: false
+- type: markdown
+  id: free-form
+  attributes:
+    value: "## Free-Form"
+- type: textarea
+  attributes:
+    label: "Additional information"
+    description: "Provide any information that you think could be useful to diagnose your issue here."
+    placeholder: |
+      - Mobile device manufacturer, model name, stock or custom ROM [...]
+      - Smartcard manufacturer and model name, card ATR if known [...]
+      - Smartcard reader information (brand name and model number) [...]
+      - Computer USB port type (USB-A, USB-C...) and USB revision (2.0, 3.0...) [...]
+      
+      - Does it work with a different device (phone, computer, smartcard, card reader, USB-OTG adapter...)?
+      - Are USB connectors clean on all devices involved (USB-OTG adapter, phone, computer...)?
+  validations:
+    required: false
+    min_length: 10
+- type: upload
+  attributes:
+    label: "Additional files"
+    description: "You can upload e.g. error logs, logcat and pictures here."
+  validations:
+    required: false
+    accept: ".png,.jpg,.jpeg,.bmp,.webp,.avif,.jxl,.heic,.mp4,.webm,.mkv,.mov,.3gp,.log,.txt,.zip,.7z,.rar,.tar,.gz,.tgz,.mp3,.wav,.ogg,.opus"
