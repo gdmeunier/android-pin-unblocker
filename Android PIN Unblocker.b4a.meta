@@ -49,6 +49,6 @@ ModuleClosedNodes6=
 ModuleClosedNodes7=
 ModuleClosedNodes8=
 ModuleClosedNodes9=
-NavigationStack=MySynchronousSleep,SynchronousSleepThread_Ended,28,0,Smartcard,RequestPostNotificationsPermissionHelper,687,0,Smartcard,SetNotificationsAllowed,706,0,Smartcard,RunInSmartcardOperationThread,833,0,Main,DirectUnblockThread_Ended,3491,0,MySmartcardReader,Initialize,402,0,Smartcard,SmartcardOperationThread_Ended,718,0,Smartcard,Service_Destroy,1331,0,Smartcard,Service_Create,243,0
+NavigationStack=MySynchronousSleep,SynchronousSleepThread_Ended,28,0,Smartcard,RequestPostNotificationsPermissionHelper,687,0,Smartcard,SetNotificationsAllowed,706,0,Smartcard,RunInSmartcardOperationThread,833,0,Main,DirectUnblockThread_Ended,3491,0,MySmartcardReader,Initialize,402,0,Smartcard,SmartcardOperationThread_Ended,718,0,Smartcard,Service_Destroy,1331,0,Smartcard,Service_Create,243,0,Smartcard,Process_Globals,225,0
 SelectedBuild=0
 VisibleModules=1,16,11,12,13

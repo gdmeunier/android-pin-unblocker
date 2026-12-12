@@ -1,4 +1,12 @@
 
+# GitHub's .github folder specification
+# =====================================
+
+# Don't ignore the ".github" folder,
+# because by default git ignores
+# files and folders that begin with a dot (.)
+!.github/*
+
 # Generic .gitignore values for Windows
 # =====================================
 
