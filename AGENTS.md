@@ -286,6 +286,7 @@ Asset name | Author | License | Commercial use
 [Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
 [MyApkTool Pro](https://github.com/alisakkaf/MyApkTool-Pro) | Ali Sakkaf | [MIT License](https://github.com/alisakkaf/MyApkTool-Pro/blob/main/LICENSE) | Allowed
 [7-Zip](https://7-zip.org/) | Igor Pavlov | [LGPL 2.1](https://7-zip.org/license.txt) | Allowed
+[Colored-Text](https://github.com/jackdp/Colored-Text) | Jacek Pazera | [Public Domain](https://web.archive.org/web/20201029163327/https://www.pazera-software.com/products/colored-text/#:~:text=End%20User%20License%20Agreement) | Allowed
 [dex2jar](https://github.com/pxb1988/dex2jar) | pxb1988 | [Apache 2.0](https://github.com/pxb1988/dex2jar/blob/2.x/LICENSE.txt) | Allowed
 [Google R8](https://r8.googlesource.com/r8/+/refs/heads/main/README.md) | The Android Open Source Project | [Eclipse Distribution License 1.0](https://maven.google.com/web/index.html#com.android.tools:r8:9.1.31) | Allowed
 [ProGuard](https://github.com/Guardsquare/proguard) | Guardsquare | [GPL 2.0](https://github.com/Guardsquare/proguard/blob/master/LICENSE) | Allowed
