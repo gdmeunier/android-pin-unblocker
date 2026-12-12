@@ -1,8 +1,23 @@
-name: Issue Report
-description: Reporting a problem with the application.
+#
+# Minimal issue report template for Android PIN Unblocker,
+# with very minimal use of specialized form fields and
+# the ability for the user to express the issue with
+# more freedom in a Free-Form section
+#
+# Form fields should be used to extract more information
+# from the user about the issue, incase the user
+# has trouble explaining what their problem is
+#
+# Form fields should not be used to force the user to
+# fill in the form just for respecting a specific
+# visual template or force them to 'make it look better'
+#
+name: "Issue Report"
+description: "Reporting a problem with the application."
 title: "[Issue]: "
 assignees:
   - gdmeunier
+labels: ["bug"]
 type: bug
 body:
 - type: markdown
@@ -100,18 +115,4 @@ body:
     description: "You can upload e.g. error logs, logcat and pictures here."
   validations:
     required: false
-    accept: ".png,.jpg,.jpeg,.bmp,.webp,.avif,.jxl,.heic,.mp4,.webm,.mkv,.mov,.3gp,.log,.txt,.zip,.7z,.rar,.tar,.gz,.tgz,.mp3,.wav,.ogg,.opus"
-#
-# Minimal issue report template for Android PIN Unblocker,
-# with very minimal use of specialized form fields and
-# the ability for the user to express the issue with
-# more freedom in a Free-Form section
-#
-# Form fields should be used to extract more information
-# from the user about the issue, incase the user
-# has trouble explaining what their problem is
-#
-# Form fields should not be used to force the user to
-# fill in the form just for respecting a specific
-# visual template or force them to 'make it look better'
-#
+    accept: ".png,.jpg,.jpeg,.bmp,.webp,.mp4,.webm,.mov,.log,.txt,.zip,.gz,.tgz,.mp3,.wav"
