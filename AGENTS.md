@@ -69,9 +69,6 @@ Some users might have forgotten or might not know their *Admin/management key*, 
 > - [x] Do not use for SIM/eSIM/mobile network credentials.
 > - [x] Do not use for any bypass of protections.
 
-<div style="page-break-before: always;"></div>
-<p></p>
-
 ## The vendor-documented PIN reset process
 
 The smartcard **challenge-response** PIN reset mechanism is actually universal and named **XAuth** incase the user doesn't know about it, and always uses 3DES, 2DES or AES algorithms in ECB mode without padding (which are all supported by this application).
@@ -243,7 +240,7 @@ All hardware functionality of this application are also marked as optional inste
 If your mobile device doesn't support some hardware functionality, then only the specific features that rely on it get disabled while allowing you to use all other features that work on your device.\
 This includes **USB-OTG**, **Camera** and **Flashlight** functionalities.
 
-*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1**, **5.1.1**, **7.0**, **7.1** and **8.1** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
+*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1**, **5.1.1**, **7.0**, **7.1**, **8.1** and **11** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
 
 <div style="page-break-before: always;"></div>
 <p></p>
