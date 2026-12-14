@@ -1,9 +1,43 @@
 
 <p align="center">
-	<img src="./Screenshots/ic_launcher_readme.svg" width="128px" height="128px"/>
+	<!--
+		Use this method for displaying pictures so that GitHub doesn't try to automatically add a clickable hyperlink to it:
+		- "type" is for the mimetype of the picture,
+		- "width" and "height" are always in "px" (don't add any unit suffix),
+		- "media" is for the media query tag(s) to e.g. support GitHub dark & light themes (you could display a different picture if needed).
+	-->
+	<picture>
+		<source type="image/svg+xml" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/ic_launcher_readme.svg" width="128" height="128"/>
+		<img alt="The application icon (a stack of two smartcards with an unlocked padlock on top)." src="./Screenshots/ic_launcher_readme.svg" width="128px" height="128px"/>
+	</picture>
 </p>
 
 # Android PIN Unblocker
+<!--
+	This part will be hidden when generating PDF files from Markdown (part of Markdown Monster's preview themes CSS).
+	GitHub will discard the "class" attribute and show it anyway so it will be visible only on the GitHub website.
+-->
+<p class="hidden">
+	<!-- Modify these badge URLs and hyperlinks manually if you fork the repo. -->
+	<!--
+		I vendored all the application dependencies in the git repo, so the repo size is around 100 megabytes.
+		So I wish to display the git repo size to inform in advance that the git repo isn't just a few megabytes (git clone could take some time to download the repo).
+	-->
+	<picture>
+		<source type="image/svg+xml" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="https://img.shields.io/github/repo-size/gdmeunier/android-pin-unblocker?style=social&logo=github&logoColor=%231f2328&logoSize=auto&label=Repo%20Size&labelColor=%23f6f8fa"/>
+		<img alt="Badge picture that displays the total size of the GitHub repository in MiB units." src="https://img.shields.io/github/repo-size/gdmeunier/android-pin-unblocker?style=social&logo=github&logoColor=%231f2328&logoSize=auto&label=Repo%20Size&labelColor=%23f6f8fa"/>
+	</picture>
+	<!--
+		The tab character will be rendered as a singular space anyway.
+		The tab is prefered over the real space character for accessibility reasons (e.g. screen readers).
+	-->
+	&Tab;
+	<!--
+		Make sure the hyperlink stays on a single line.
+		Also no <picture/> tag because I want it to be clickable.
+	-->
+	<a href="https://github.com/gdmeunier/android-pin-unblocker/releases/latest"><img alt="Badge picture that displays the latest released version tag and links to the latest release page." src="https://img.shields.io/github/v/release/gdmeunier/android-pin-unblocker?sort=semver&display_name=tag&style=social&logo=github&logoColor=%231f2328&logoSize=auto&label=Latest%20Release&labelColor=%23f6f8fa"/></a>
+</p>
 
 A simple Android app written in [Basic4Android](https://www.b4x.com/b4a.html) (preferably [version 12.50](https://web.archive.org/web/20230719022719/https://www.b4x.com/android/files/B4A.exe) with its [older resources](https://web.archive.org/web/20240529212314/https://www.b4x.com/b4a.html) and the [B4X Help Viewer](https://www.b4x.com/android/forum/threads/b4x-help-viewer.46969/)).\
 Its Windows equivalent would be the [Gemalto Response Code calculator](https://supportportal.thalesgroup.com/csm?id=kb_article_view&sysparm_article=KB0017162).
@@ -17,7 +51,7 @@ Real smartcards are the ones such as the Gemalto IDPrime 930, YubiKey, GIDS, Jav
 
 # Features
 
-**Android PIN Unblocker** has a very simple set of features, it cans generate the **Response code**, get the **Request code** from a QR code as well as hashing text using **SHA-256** or **SHA-512**.
+**Android PIN Unblocker** has a very simple set of features, it cans generate the **Response code**, get the **Request code** from a **QR code** as well as hashing text using **SHA-256** or **SHA-512**.
 
 > [!TIP]
 > This application now also supports direct unblock over **USB-OTG** (*On-The-Go*), so it's possible to generate *Response codes* for input on a computer, but you can also directly process the PIN unblock **on your phone**.\
@@ -25,10 +59,21 @@ Real smartcards are the ones such as the Gemalto IDPrime 930, YubiKey, GIDS, Jav
 
 <div style="page-break-before: always;"></div>
 <p></p>
+<!-- Make sure to keep these empty paragraph tags (used for printing HTML to PDF). -->
 
 ## Generate the Unblock code
 
-![Main application screen.](./Screenshots/1-main-app-screen.png) ![Generating the smartcard response code.](./Screenshots/3-generated-response-code.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/1-main-app-screen.png"/>
+		<img alt="The main application window." src="./Screenshots/1-main-app-screen.png"/>
+	</picture>
+	&Tab;
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/3-generated-response-code.png"/>
+		<img alt="After generating the smartcard response code." src="./Screenshots/3-generated-response-code.png"/>
+	</picture>
+</p>
 
 Here you can type the **Request code** and also choose to hide the **Admin key** with the checkbox below it.
 
@@ -41,7 +86,17 @@ The algorithm to use is automatically determined by the application based on you
 
 ## Hide & reveal the Admin key
 
-![Main application screen with a visible Admin key.](./Screenshots/1-main-app-screen.png) ![Hiding the previously entered Admin key.](./Screenshots/2-admin-key-hide.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/1-main-app-screen.png"/>
+		<img alt="The main application window with a visible Admin key input field." src="./Screenshots/1-main-app-screen.png"/>
+	</picture>
+	&Tab;
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/2-admin-key-hide.png"/>
+		<img alt="The main application window showing a masked Admin key input field." src="./Screenshots/2-admin-key-hide.png"/>
+	</picture>
+</p>
 
 This application has been intended for situations where you're entering unblock codes for employees or people who stand-by next to you.
 
@@ -54,12 +109,17 @@ This way nobody accidentally grabs a picture of your *Admin key* while unblockin
 
 ## Scan QR code for Request code
 
-![You can click on the QR code button to scan a Request code.](./Screenshots/4-scan-qr-request-code.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/4-scan-qr-request-code.png"/>
+		<img alt="The application's QR code scanner window showing a Request QR code being scanned from the device's camera." src="./Screenshots/4-scan-qr-request-code.png"/>
+	</picture>
+</p>
 
 **Android PIN Unblocker** supports the scanning of **QR codes** using your mobile phone's camera to read the **Request code** from a *QR code*.\
 It's typically used alongside a PC application such as **[CodeTwo QR Code Reader & Generator](https://www.majorgeeks.com/files/details/codetwo_qr_code_desktop_reader_generator.html)** to do the card unblocking more efficiently.
 
-You can as shown in the above screenshot toggle the flashlight and also switch between the front and rear sides (if your device has atleast two cameras).\
+You can as shown in the above screenshot toggle the **Flashlight** and also switch between the front and rear sides (if your device has atleast two cameras).\
 The decoded *Request code* then gets automatically written to the appropriate text field once detected.
 
 <div style="page-break-before: always;"></div>
@@ -67,7 +127,17 @@ The decoded *Request code* then gets automatically written to the appropriate te
 
 ## Generate Admin key text hashes
 
-![Generating the Admin key hash from text is possible inside this app.](./Screenshots/5-builtin-hashing-facility.png) ![Generated Admin key hash inside this app.](./Screenshots/6-generated-admin-key-hash.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/5-builtin-hashing-facility.png"/>
+		<img alt="The main application window showing the text 'Correct Horse Battery Staple' and the built-in text hashing options menu displayed on screen (options are SHA-256 and SHA-512)." src="./Screenshots/5-builtin-hashing-facility.png"/>
+	</picture>
+	&Tab;
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/6-generated-admin-key-hash.png"/>
+		<img alt="The main application window showing the resulting hash for the prior text (SHA-512 hash)." src="./Screenshots/6-generated-admin-key-hash.png"/>
+	</picture>
+</p>
 
 It's possible with **Android PIN Unblocker** to directly generate text hashes within the app instead of having to generate it from other ones.
 
@@ -80,7 +150,12 @@ The generated hash will automatically replace the previous **Admin key** text.
 
 ## Share the Response code
 
-![Sharing the Response code with the native Android Intent chooser.](./Screenshots/7-share-response-code.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/7-share-response-code.png"/>
+		<img alt="The main application window after clicking the Share To button next to the Response code input field, with Android's native Intent chooser overlay on top of it." src="./Screenshots/7-share-response-code.png"/>
+	</picture>
+</p>
 
 You can see on the previous screenshots a **Share To** button next to the generated **Response code**, which will pop the Android native Intent chooser.
 
@@ -90,14 +165,24 @@ Otherwise you could *e.g.* type the *Response code* automatically on employees' 
 
 > [!TIP]
 > You can also generally type passwords & sensitive input material using your phone and the USB [InputStick](https://inputstick.com/) device, which is hardware and works for full-disk encryption as well.\
-> It also has a KeePass2Android plugin, for example.
+> It also provides the optional [KP2A plugin](https://www.inputstick.com/download/#:~:text=KP2A%20plugin) plugin for [KeePass2Android](https://github.com/PhilippC/keepass2android).
 
 <div style="page-break-before: always;"></div>
 <p></p>
 
 ## Share Admin keys to the App
 
-![Sharing an Admin key text to the app.](./Screenshots/8-share-admin-key-to-app.png) ![The shared Admin key text is now unrevealable in the app.](./Screenshots/9-shared-admin-key-unrevealable.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/8-share-admin-key-to-app.png"/>
+		<img alt="A third-party text editor application window displaying a 48-characters Hexadecimal Admin key text, and Android's native Intent chooser overlay on top which lists 'Share Admin Key' as one of the available Share To options." src="./Screenshots/8-share-admin-key-to-app.png"/>
+	</picture>
+	&Tab;
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/9-shared-admin-key-unrevealable.png"/>
+		<img alt="The main application window appearing after selecting the 'Share Admin Key' option in Android's native Intent chooser overlay, showing a locked-down Admin key input field (unrevealable) and a successful toast notification feedback." src="./Screenshots/9-shared-admin-key-unrevealable.png"/>
+	</picture>
+</p>
 
 Here you can see that it's possible to write your **Admin key** in any third-party Android note-taking application then select the text, then directly share it to **Android PIN Unblocker**.
 
@@ -114,7 +199,12 @@ You may later trim the length of the text as desired from within the app, so you
 
 ## Prevent disclosing Admin keys
 
-![Admin key texts shared to the app cannot be unhidden.](./Screenshots/9-shared-admin-key-unrevealable.png) ![Admin key texts hashed by long-pressing the hashing buttons are cannot be unhidden as well.](./Screenshots/10-unrevealable-hash-on-long-press.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/10-unrevealable-hash-on-long-press.png"/>
+		<img alt="The main application window showing a locked-down (unrevealable) Admin key input field, with a disabled 'Hide Admin Key' checkbox which stays checked and cannot be unchecked again unless you exit and re-launch the application." src="./Screenshots/10-unrevealable-hash-on-long-press.png"/>
+	</picture>
+</p>
 
 Whenever you share an **Admin key** to the app instead of copy-pasting it yourself, the *Hide Admin Key* checkbox becomes disabled and you cannot unhide it.
 
@@ -139,7 +229,17 @@ It's additionally possible to make the `Admin Key` field unrevealable directly, 
 
 ## Direct unblock over USB-OTG
 
-![Direct Unblock window for an ActivID T=1 smartcard.](./Screenshots/11-direct-unblock-activid-t1.png) ![Direct Unblock window for a Gemalto T=0 smartcard.](./Screenshots/12-direct-unblock-gemalto-t0.png)
+<p>
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/11-direct-unblock-activid-t1.png"/>
+		<img alt="The application's Direct Unblock window showing the available PINs to unblock (Primary PIN only) for an ActivID T=1 PKI smartcard and the example new PIN '202608' in the New PIN input field." src="./Screenshots/11-direct-unblock-activid-t1.png"/>
+	</picture>
+	&Tab;
+	<picture>
+		<source type="image/png" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/12-direct-unblock-gemalto-t0.png"/>
+		<img alt="The application's Direct Unblock window showing the available PINs to unblock (Primary PIN and additional roles Role #3 to Role #7) for a Gemalto T=0 PKI smartcard and the example new PIN '202608' in the New PIN input field." src="./Screenshots/12-direct-unblock-gemalto-t0.png"/>
+	</picture>
+</p>
 
 It's now possible to directly perform the PIN unblock using any mobile phone with **USB-OTG** support.
 
@@ -177,24 +277,18 @@ All hardware functionality of this application are also marked as optional inste
 If your mobile device doesn't support some hardware functionality, then only the specific features that rely on it get disabled while allowing you to use all other features that work on your device.\
 This includes **USB-OTG**, **Camera** and **Flashlight** functionalities.
 
-*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1**, **5.1.1**, **7.0**, **7.1**, **8.1** and **11** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
-
-<div style="page-break-before: always;"></div>
-<p></p>
+*This application has been tested in real conditions with a real **Android 2.3.6** device and additional **Android 4.4.2**, **5.1**, **5.1.1**, **7.0**, **7.1**, **8.1** and **Android 11** devices, and proven to work on each one of them, including the additional features that their hardware supports.*
 
 # License
 
-The **Android PIN Unblocker** application is licensed under the copyleft license **GNU GPLv3 (or later version)** since my friends at the [Free Software Foundation](https://www.gnu.org/proprietary/proprietary.html) recommend it.
+The **Android PIN Unblocker** application is licensed under the copyleft license **GNU GPLv3 or later** since my friends at the [Free Software Foundation](https://www.gnu.org/proprietary/proprietary.html) recommend it.
 
-**Basic4Android** also allows completely free usage of their IDE for both commercial and non-commercial purposes so it should be OK.
+Feel free to also do the below as necessary with the release APK files too (security or hardening):
+- Decompile and recompile the APK files,
+- Modify the APK files label and package names,
+- Re-sign the APK files with your own key(s)
 
-And also the additional allowances below for this app which are useful for use in restricted or sensitive environments.
-
-Action | Status | Reason
--- | :-: | --
-Modify the app's package name | Allowed | Security / Hardening
-Sign the app with a different key | Allowed | Security / Hardening
-Compile the app from source | Allowed | Security / Hardening
+The rest should already be covered by the **GNU GPLv3 or later** license anyway.
 
 <div style="page-break-before: always;"></div>
 <p></p>
@@ -204,34 +298,46 @@ Compile the app from source | Allowed | Security / Hardening
 Maybe oneday if somebody randomly stumbles upon this app and likes it, they might be interested about legalese information for this app.\
 So here's below a list of assets that are currently (or have previously been) used for this app.
 
-Asset name | Author | License | Commercial use
+Library | Author | License | Commercial use
 -- | :-: | :-: | :-:
 [Basic4Android](https://www.b4x.com/b4a.html) | Anywhere Software | [Apache 2.0](https://github.com/AnywhereSoftware/B4A/blob/master/LICENSE) | Allowed
 [FontAwesome](https://fontawesome.com/v4/) | Dave Gandy | [SIL OFL 1.1](https://fontawesome.com/v4/license/) | Allowed
 [Material Icons](https://github.com/google/material-design-icons) | Google | [Apache 2.0](https://github.com/google/material-design-icons/blob/master/LICENSE) | Allowed
 [NewQRCodeReaderView](https://www.b4x.com/android/forum/threads/qrcodereaderview-new-release.82265/#post-523013) | Johan Schoeman | [Apache 2.0](https://www.b4x.com/android/forum/help/terms/) | Allowed
 [ZXing](https://github.com/zxing/zxing) | ZXing Project | [Apache 2.0](https://github.com/zxing/zxing/blob/master/LICENSE) | Allowed
-[Clipboard Library](https://www.b4x.com/android/forum/threads/clipboard-library.7382/) | mtw | [Apache 2.0](https://www.b4x.com/android/forum/help/terms/) | Allowed
 [Threading Library](https://www.b4x.com/android/forum/threads/threading-library.6775/) | Andrew Graham | [Apache 2.0](https://www.b4x.com/android/forum/help/terms/) | Allowed
-[~~Devices secure card Icon~~](https://www.iconarchive.com/show/oxygen-icons-by-oxygen-icons.org/Devices-secure-card-icon.html) | Oxygen Team | [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html) | Allowed
-[Info 24 Icon](https://www.iconarchive.com/show/octicons-icons-by-github/info-24-icon.html) | GitHub | [MIT License](https://github.com/primer/octicons/blob/main/LICENSE) | Allowed
-[~~Credit card Icon~~](https://www.iconarchive.com/show/shop-icons-by-newidols.ru/credit-card-icon.html) | Newidols | [Attribution](https://www.iconarchive.com/icons/newidols.ru/shop/License.txt) | Allowed
-[EMV Chip Golden Icons Set](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
-[Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
-[MyApkTool Pro](https://github.com/alisakkaf/MyApkTool-Pro) | Ali Sakkaf | [MIT License](https://github.com/alisakkaf/MyApkTool-Pro/blob/main/LICENSE) | Allowed
-[7-Zip](https://7-zip.org/) | Igor Pavlov | [LGPL 2.1](https://7-zip.org/license.txt) | Allowed
-[Colored-Text](https://github.com/jackdp/Colored-Text) | Jacek Pazera | [Public Domain](https://web.archive.org/web/20201029163327/https://www.pazera-software.com/products/colored-text/#:~:text=End%20User%20License%20Agreement) | Allowed
-[dex2jar](https://github.com/pxb1988/dex2jar) | pxb1988 | [Apache 2.0](https://github.com/pxb1988/dex2jar/blob/2.x/LICENSE.txt) | Allowed
-[Google R8](https://r8.googlesource.com/r8/+/refs/heads/main/README.md) | The Android Open Source Project | [Eclipse Distribution License 1.0](https://maven.google.com/web/index.html#com.android.tools:r8:9.1.31) | Allowed
-[ProGuard](https://github.com/Guardsquare/proguard) | Guardsquare | [GPL 2.0](https://github.com/Guardsquare/proguard/blob/master/LICENSE) | Allowed
-[eIDSuite](https://github.com/egelke/eIDSuite) | egelke | [AGPL 3.0](https://github.com/egelke/eIDSuite/blob/master/LICENSE) | Allowed
-[~~Chip free icon~~](https://www.flaticon.com/free-icon/chip_15153005) | cube29 | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
-[~~USB plug Icon~~](https://www.flaticon.com/free-icon/usb-plug_31090) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
-[USB cable Icon](https://www.flaticon.com/free-icon/usb-cable_1855546) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
-[Ding-Dong Bell Sound](https://freesound.org/people/LegitCheese/sounds/571513/) | LegitCheese | [Creative Commons 0](https://wiki.creativecommons.org/wiki/CC0) | Allowed
+[Clipboard Library](https://www.b4x.com/android/forum/threads/clipboard-library.7382/) | mtw | [Apache 2.0](https://www.b4x.com/android/forum/help/terms/) | Allowed
 [Smartcard Mobile Connector (SMC)](https://www.acs.com.hk/download-driver-unified/15152/acssmc-1.1.8-android12-20251125.zip) | Advanced Card Systems (ACS) | [Apache 2.0](https://mvnrepository.com/artifact/hk.com.acs/acssmc) | Allowed
+
+Project | Author | License | Commercial use
+-- | :-: | :-: | :-:
+[eIDSuite](https://github.com/egelke/eIDSuite) | egelke | [AGPL 3.0](https://github.com/egelke/eIDSuite/blob/master/LICENSE) | Allowed
 [MOPP-Android](https://github.com/open-eid/MOPP-Android) | open-eid | [LGPL 2.1](https://github.com/open-eid/MOPP-Android/blob/master/LICENCE.md) | Allowed
 [ApduSenderContact](https://github.com/jmarroyo/ApduSenderContact) | Jose ARROYO | [GPL 3.0](https://github.com/jmarroyo/ApduSenderContact/blob/master/README) | Allowed
 [GidsApplet](https://github.com/vletoux/GidsApplet) | Vincent Letoux | [GPL 3.0](https://github.com/vletoux/GidsApplet/blob/master/LICENSE) | Allowed
+
+<div style="page-break-before: always;"></div>
+<p></p>
+
+Asset | Author | License | Commercial use
+-- | :-: | :-: | :-:
+[EMV Chip Golden Icons Set](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
+[Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
+[Info 24 Icon](https://www.iconarchive.com/show/octicons-icons-by-github/info-24-icon.html) | GitHub | [MIT License](https://github.com/primer/octicons/blob/main/LICENSE) | Allowed
+[USB cable Icon](https://www.flaticon.com/free-icon/usb-cable_1855546) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[Ding-Dong Bell Sound](https://freesound.org/people/LegitCheese/sounds/571513/) | LegitCheese | [Creative Commons 0](https://wiki.creativecommons.org/wiki/CC0) | Allowed
+[~~Devices secure card Icon~~](https://www.iconarchive.com/show/oxygen-icons-by-oxygen-icons.org/Devices-secure-card-icon.html) | Oxygen Team | [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html) | Allowed
+[~~Credit card Icon~~](https://www.iconarchive.com/show/shop-icons-by-newidols.ru/credit-card-icon.html) | Newidols | [Attribution](https://www.iconarchive.com/icons/newidols.ru/shop/License.txt) | Allowed
+[~~USB plug Icon~~](https://www.flaticon.com/free-icon/usb-plug_31090) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[~~Chip free icon~~](https://www.flaticon.com/free-icon/chip_15153005) | cube29 | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+
+Program | Author | License | Commercial use
+-- | :-: | :-: | :-:
+[Colored-Text](https://github.com/jackdp/Colored-Text) | Jacek Pazera | [Public Domain](https://web.archive.org/web/20201029163327/https://www.pazera-software.com/products/colored-text/#:~:text=End%20User%20License%20Agreement) | Allowed
+[dex2jar](https://github.com/pxb1988/dex2jar) | pxb1988 | [Apache 2.0](https://github.com/pxb1988/dex2jar/blob/2.x/LICENSE.txt) | Allowed
+[ProGuard](https://github.com/Guardsquare/proguard) | Guardsquare | [GPL 2.0](https://github.com/Guardsquare/proguard/blob/master/LICENSE) | Allowed
+[Google R8](https://r8.googlesource.com/r8/+/refs/heads/main/README.md) | The Android Open Source Project | [Eclipse Distribution License 1.0](https://maven.google.com/web/index.html#com.android.tools:r8:9.1.31) | Allowed
+[7-Zip](https://7-zip.org/) | Igor Pavlov | [LGPL 2.1](https://7-zip.org/license.txt) | Allowed
+[MyApkTool Pro](https://github.com/alisakkaf/MyApkTool-Pro) | Ali Sakkaf | [MIT License](https://github.com/alisakkaf/MyApkTool-Pro/blob/main/LICENSE) | Allowed
 
 
