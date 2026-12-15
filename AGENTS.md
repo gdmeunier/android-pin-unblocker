@@ -39,7 +39,7 @@
 	<a href="https://github.com/gdmeunier/android-pin-unblocker/releases/latest"><img alt="Badge picture that displays the latest released version tag and links to the latest release page." src="https://img.shields.io/github/v/release/gdmeunier/android-pin-unblocker?sort=semver&display_name=tag&style=social&logo=github&logoColor=%231f2328&logoSize=auto&label=Latest%20Release&labelColor=%23f6f8fa"/></a>
 </p>
 
-A simple Android app written in [Basic4Android](https://www.b4x.com/b4a.html) (preferably [version 12.50](https://web.archive.org/web/20230719022719/https://www.b4x.com/android/files/B4A.exe) with its [older resources](https://web.archive.org/web/20240529212314/https://www.b4x.com/b4a.html) and the [B4X Help Viewer](https://www.b4x.com/android/forum/threads/b4x-help-viewer.46969/)).
+A simple Android app written in [Basic4Android](https://www.b4x.com/b4a.html) (preferably [version 12.50](https://web.archive.org/web/20230719022719/https://www.b4x.com/android/files/B4A.exe) with its [older resources](https://web.archive.org/web/20240529212314/https://www.b4x.com/b4a.html) and the [B4X Help Viewer](https://web.archive.org/web/20261215164349/https://www.b4x.com/android/forum/threads/b4x-help-viewer.46969/)).
 
 Its purpose is to generate **smartcard** PIN unlock/reset *Response values* using your **Admin/Management key** supplied by the user and an Android mobile phone instead of requiring a computer.\
 Its Windows equivalent would be the [Gemalto Response Code calculator](https://supportportal.thalesgroup.com/csm?id=kb_article_view&sysparm_article=KB0017162).
