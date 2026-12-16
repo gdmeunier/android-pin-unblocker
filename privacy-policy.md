@@ -45,13 +45,13 @@ If you decide to click the *GitHub Homepage* button then your default-selected W
 This Privacy Policy is versioned and cans eventually be updated.\
 If it gets updated, its version number increases.
 
-Version **1.1.0**.\
+Version **1.1.1**.\
 Last updated **December 16, 2026**.
 
 # Contact information
 
 **Meunier** at <https://github.com/gdmeunier>.\
-You file an issue ticket at <https://github.com/gdmeunier/android-pin-unblocker/issues>.
+You can file an issue ticket at <https://github.com/gdmeunier/android-pin-unblocker/issues>.
 
 <p>
 	If you don't have (or don't want) a GitHub account:<br/>
