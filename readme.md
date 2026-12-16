@@ -7,8 +7,8 @@
 		- "media" is for the media query tag(s) to e.g. support GitHub dark & light themes (you could display a different picture if needed).
 	-->
 	<picture>
-		<source type="image/svg+xml" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Screenshots/ic_launcher_readme.svg" width="128" height="128"/>
-		<img alt="The application icon (a stack of two smartcards with an unlocked padlock on top)." src="./Screenshots/ic_launcher_readme.svg" width="128px" height="128px"/>
+		<source type="image/svg+xml" media="(prefers-color-scheme: dark, prefers-color-scheme: light)" srcset="./Pictures/project-icon.svg" width="128" height="128"/>
+		<img alt="The application icon (a stack of two smartcards with an unlocked padlock on top)." src="./Pictures/project-icon.svg" width="128px" height="128px"/>
 	</picture>
 </p>
 
@@ -321,15 +321,20 @@ Project | Author | License | Commercial use
 
 Asset | Author | License | Commercial use
 -- | :-: | :-: | :-:
-[EMV Chip Golden Icon](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
-[Very Basic Unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
+[EMV chip golden Icon](https://www.vecteezy.com/vector-art/51038219-emv-chip-golden-icons-set-line-nfc-symbol-contactless-payment-at-terminals-and-atms-square-computer-microchips-for-credit-debit-cards) | Svitlana Tolmach | [Pro Standard License](https://www.vecteezy.com/licensing-agreement#:~:text=the%20following%20types%3A-,Pro%20Standard%20License,-When%20you%20download) | Allowed
+[Very basic unlock Icon](https://www.iconarchive.com/show/windows-8-icons-by-icons8/Very-Basic-Unlock-icon.html) | Icons8 | [Attribution](https://icons8.com/license/) | Allowed
 [Info 24 Icon](https://www.iconarchive.com/show/octicons-icons-by-github/info-24-icon.html) | GitHub | [MIT License](https://github.com/primer/octicons/blob/main/LICENSE) | Allowed
 [USB cable Icon](https://www.flaticon.com/free-icon/usb-cable_1855546) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
-[Ding-Dong Bell Sound](https://freesound.org/people/LegitCheese/sounds/571513/) | LegitCheese | [Creative Commons 0](https://wiki.creativecommons.org/wiki/CC0) | Allowed
+[Ding-Dong bell Sound](https://freesound.org/people/LegitCheese/sounds/571513/) | LegitCheese | [Creative Commons 0](https://wiki.creativecommons.org/wiki/CC0) | Allowed
+[Technology Icon](https://www.flaticon.com/free-icon/technology_16039704) | Nikita Golubev | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[USB plug Icon](https://www.flaticon.com/free-icon/usb-plug_11171132) | Aranagraphics | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[Card reader Icon](https://www.flaticon.com/free-icon/card-reader_2729090) | Chattapat | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[OTG Icon](https://www.flaticon.com/free-icon/otg_18418578) | Iconjam | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[Dongle Icon](https://www.flaticon.com/free-icon/dongle_9429803) | Muhammad Ali | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
 [~~Devices secure card Icon~~](https://www.iconarchive.com/show/oxygen-icons-by-oxygen-icons.org/Devices-secure-card-icon.html) | Oxygen Team | [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html) | Allowed
 [~~Credit card Icon~~](https://www.iconarchive.com/show/shop-icons-by-newidols.ru/credit-card-icon.html) | Newidols | [Attribution](https://www.iconarchive.com/icons/newidols.ru/shop/License.txt) | Allowed
 [~~USB plug Icon~~](https://www.flaticon.com/free-icon/usb-plug_31090) | Magnific | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
-[~~Chip free icon~~](https://www.flaticon.com/free-icon/chip_15153005) | cube29 | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
+[~~Chip free Icon~~](https://www.flaticon.com/free-icon/chip_15153005) | cube29 | [Attribution](https://www.flaticon.com/legal#nav-flaticon-agreement) | Allowed
 
 Program | Author | License | Commercial use
 -- | :-: | :-: | :-:

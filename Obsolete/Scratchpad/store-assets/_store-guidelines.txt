@@ -1,0 +1,22 @@
+
+Banner
+======
+
+- JPEG or 24-bit PNG (no alpha)
+- 1024x500px
+- 15% inner safety margins
+
+Icon
+====
+
+- 32-bit PNG (with alpha)
+- 512x512px
+- Max. 1024KB filesize
+
+Screenshots
+===========
+
+- JPEG or 24-bit PNG (no alpha)
+- Min.  320px h/w
+- Max. 3840px h/w
+
